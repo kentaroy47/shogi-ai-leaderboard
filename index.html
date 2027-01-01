@@ -95,6 +95,14 @@
 
   <div class="grid-4" id="kpi-row"></div>
 
+  <div class="card" style="margin-bottom:20px;" id="wandb-card">
+    <h2>
+      <span>📡 Live Training Monitor (Weights &amp; Biases)</span>
+      <a id="wandb-proj-link" href="https://wandb.ai/arutema47/shogi-ai-blackwell" target="_blank" rel="noopener" style="color:var(--amber);font-size:13px;text-decoration:none;font-weight:700;">Open W&amp;B Project ↗</a>
+    </h2>
+    <div id="wandb-links" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+  </div>
+
   <div class="card" style="margin-bottom:20px;">
     <h2>
       <span>🏆 Elo Leaderboard（ローカル実戦実測デフォルト / BalancedPositions2025）</span>
@@ -342,6 +350,27 @@ function renderGPUs() {
   `).join('');
 }
 
+function renderWandb() {
+  const proj = DATA.wandb_project_url || 'https://wandb.ai/arutema47/shogi-ai-blackwell';
+  const pl = document.getElementById('wandb-proj-link');
+  if (pl) pl.href = proj;
+  const runs = DATA.wandb_runs || [];
+  const box = document.getElementById('wandb-links');
+  if (!box) return;
+  if (!runs.length) {
+    box.innerHTML = `<a href="${proj}" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px">View all runs on Weights &amp; Biases (${proj}) ↗</a>`;
+    return;
+  }
+  box.innerHTML = runs.map(r => `
+    <a href="${r.url}" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;color:var(--text);text-decoration:none;font-size:13px;font-weight:600;">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;"></span>
+      <span>${r.label}</span>
+      <span style="color:var(--accent)">W&amp;B ↗</span>
+    </a>
+  `).join('');
+}
+
 async function refresh() {
   try {
     const r = await fetch('data/leaderboard.json?t=' + Date.now());
@@ -349,6 +378,7 @@ async function refresh() {
     document.getElementById('phase-txt').innerText = DATA.phase || 'Active';
     document.getElementById('updated-txt').innerText = `Updated: ${DATA.updated_at || ''} (auto-refresh 30s)`;
     renderKPIs();
+    renderWandb();
     renderTable();
     renderMatches();
     renderCurves();

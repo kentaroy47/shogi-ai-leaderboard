@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 13:21:58 JST",
-  "phase": "HybridTx-100M DONE (FG Top-1 48.51%, Val 85.69%) | P0 MCTS/USI fixes deployed | AobaNNUE MultiPV=4 3M gen running (tiger 52T) | Launching KomaRayNet v2 252M (snake 4xBlackwell)",
+  "updated_at": "2027-01-01 13:22:29 JST",
+  "phase": "BREAKTHROUGH: HybridTx-100M P0-Fix hits R4591 (+18-22 vs Suisho5-0.2s on A6000!) | KomaRayNet v2 21M/252M (snake 4xBlackwell, 33.6k pos/s) | Aoba MultiPV 1.14M/3M",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Ours: HybridTx-2026 S1-37M (0.2s)",
-    "best_our_elo": 4325,
-    "total_games": 1239,
+    "best_our_name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
+    "best_our_elo": 4591,
+    "total_games": 1279,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -106,6 +106,22 @@
       "nps": 1235012,
       "measured": true,
       "notes": "WCSC31 Winner (HalfKP 256x2-32-32) — Scale Anchor"
+    },
+    {
+      "name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
+      "cat": "ours_hybrid",
+      "arch_key": "hybrid_transformer",
+      "elo": 4591,
+      "ci": 112,
+      "delta_suisho5": -34.9,
+      "control": "0.2s/move 1xA6000 (Blackwell=2x faster)",
+      "nps": 14000,
+      "params": "29.2M",
+      "measured": true,
+      "notes": "BREAKTHROUGH! 100M Stage1 + Carbon P0 MCTS fixes: +18 =0 -22 (45.0%) vs Suisho5-0.2s (40/40 checkmates) EVEN on A6000!",
+      "fg_top1": 0.48508,
+      "fg_top3": 0.76663,
+      "fg_val_acc": 0.8569
     },
     {
       "name": "Ours: HybridTx-2026 S1-37M (0.2s)",
@@ -474,6 +490,20 @@
       "elo_ci95": 178.7,
       "avg_plies": 84.2,
       "elapsed_s": 2.0
+    },
+    {
+      "engine_a": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
+      "engine_b": "Suisho5 (0.2s)",
+      "control": "go movetime 200 vs go movetime 200 (tiger A6000)",
+      "games": 40,
+      "wins_a": 18,
+      "draws": 0,
+      "losses_a": 22,
+      "score_a": 0.45,
+      "elo_diff_a_minus_b": -34.9,
+      "elo_ci95": 112.1,
+      "avg_plies": 132.0,
+      "elapsed_s": 459.2
     }
   ],
   "training_curves": {
@@ -1078,7 +1108,7 @@
       "mem_used": 29600,
       "mem_total": 97887,
       "temp": 86,
-      "power": 269.9
+      "power": 270.0
     },
     {
       "host": "snake",
@@ -1087,8 +1117,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 85,
-      "power": 271.3
+      "temp": 86,
+      "power": 266.5
     },
     {
       "host": "snake",
@@ -1098,7 +1128,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 77,
-      "power": 268.0
+      "power": 270.8
     },
     {
       "host": "snake",
@@ -1107,8 +1137,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 80,
-      "power": 269.6
+      "temp": 81,
+      "power": 271.8
     },
     {
       "host": "tiger",
@@ -1117,18 +1147,18 @@
       "util": 0,
       "mem_used": 784,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 197.2
+      "temp": 87,
+      "power": 194.0
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 36,
+      "util": 53,
       "mem_used": 516,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 197.3
+      "temp": 87,
+      "power": 195.3
     },
     {
       "host": "tiger",
@@ -1138,7 +1168,7 @@
       "mem_used": 5,
       "mem_total": 49140,
       "temp": 61,
-      "power": 30.8
+      "power": 30.9
     },
     {
       "host": "tiger",
@@ -1147,8 +1177,8 @@
       "util": 0,
       "mem_used": 13,
       "mem_total": 49140,
-      "temp": 75,
-      "power": 43.3
+      "temp": 76,
+      "power": 44.1
     }
   ]
 }

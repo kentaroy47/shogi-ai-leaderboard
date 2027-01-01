@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 11:57:45 JST",
+  "updated_at": "2027-01-01 11:58:36 JST",
   "phase": "Stage 1 8-GPU Training Active: Hybrid-Transformer (snake 4×Blackwell) + SE-ResNet (tiger 4×A6000)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -410,18 +410,29 @@
       }
     ]
   },
-  "wandb_project_url": "https://wandb.ai/arutema47/shogi-ai-blackwell",
-  "wandb_runs": [],
+  "wandb_project_url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell",
+  "wandb_runs": [
+    {
+      "key": "hybrid_transformer",
+      "label": "2026 Hybrid-Transformer (snake 4×Blackwell)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/igw4gs3y"
+    },
+    {
+      "key": "se_resnet",
+      "label": "SE-ResNet-15×256 (tiger 4×A6000)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/lgd0qvfg"
+    }
+  ],
   "gpus": [
     {
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 98,
+      "util": 84,
       "mem_used": 17156,
       "mem_total": 97887,
       "temp": 87,
-      "power": 272.2
+      "power": 270.7
     },
     {
       "host": "snake",
@@ -430,58 +441,58 @@
       "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 82,
-      "power": 271.2
+      "temp": 84,
+      "power": 271.7
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 86,
+      "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 72,
-      "power": 265.6
+      "temp": 73,
+      "power": 264.3
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 97,
+      "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 77,
-      "power": 270.7
+      "temp": 79,
+      "power": 271.2
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
+      "util": 95,
       "mem_used": 5310,
       "mem_total": 49140,
       "temp": 90,
-      "power": 229.9
+      "power": 228.7
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 89,
+      "util": 99,
       "mem_used": 5208,
       "mem_total": 49140,
       "temp": 88,
-      "power": 236.1
+      "power": 245.4
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 100,
+      "util": 99,
       "mem_used": 5208,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 235.8
+      "temp": 86,
+      "power": 239.1
     },
     {
       "host": "tiger",
@@ -490,8 +501,8 @@
       "util": 100,
       "mem_used": 5216,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 186.4
+      "temp": 92,
+      "power": 182.1
     }
   ]
 }

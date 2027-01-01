@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 12:12:09 JST",
-  "phase": "Stage 1: Hybrid-Tx step 6100 (FG Val 81.01%!) vs KomaRayNet (tiger 4×A6000, crushing step 100!) | dragon GPU3 Elo match active",
+  "updated_at": "2027-01-01 12:17:14 JST",
+  "phase": "OURS DEBUTS AT R3937! HybridTx-20M beat Suisho5-10k +29=2-9 (+191 Elo) | KomaRayNet crushing S1 on tiger!",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Stage 1 Training",
-    "best_our_elo": null,
-    "total_games": 1099,
+    "best_our_name": "Ours: HybridTx-2026 S1-20M (0.2s)",
+    "best_our_elo": 3937,
+    "total_games": 1139,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -118,6 +118,22 @@
       "notes": "Pure AlphaZero-style GPU Shogi AI"
     },
     {
+      "name": "Ours: HybridTx-2026 S1-20M (0.2s)",
+      "cat": "ours_hybrid",
+      "arch_key": "hybrid_transformer",
+      "elo": 3937,
+      "ci": 136,
+      "delta_suisho5": -689.0,
+      "control": "0.2s/move 1xBlackwell",
+      "nps": 13655,
+      "params": "29.2M",
+      "measured": true,
+      "notes": "Early 20M-pos snapshot (20% of S1)! Beat Suisho5-10k +29=2-9 (+191 Elo); vs Suisho5-0.2s running",
+      "fg_top1": 0.45285,
+      "fg_top3": 0.73413,
+      "fg_val_acc": 0.81507
+    },
+    {
       "name": "AobaNNUE-2026 (10k nodes)",
       "cat": "baseline_nnue",
       "elo": 3861,
@@ -189,6 +205,20 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: HybridTx-2026 S1-20M (0.2s)",
+      "engine_b": "Suisho5-10k",
+      "control": "0.2s GPU vs 10k NNUE",
+      "games": 40,
+      "wins_a": 29,
+      "draws": 2,
+      "losses_a": 9,
+      "score_a": 0.75,
+      "elo_diff_a_minus_b": 190.8,
+      "elo_ci95": 135.6,
+      "avg_plies": 118.6,
+      "elapsed_s": 223.4
+    },
     {
       "engine_a": "AobaNNUE-2026-500k",
       "engine_b": "AobaNNUE-2026-100k",
@@ -469,6 +499,22 @@
         "fg_top1": 0.44708,
         "fg_top3": 0.72974,
         "fg_val_acc": 0.81005
+      },
+      {
+        "type": "val",
+        "step": 7000,
+        "positions": 28672000,
+        "loss": 2.29414,
+        "loss_pol": 1.51776,
+        "loss_val": 0.46897,
+        "loss_wdl": 0.4837,
+        "loss_mat": 0.0025,
+        "top1": 0.50446,
+        "top3": 0.79105,
+        "val_mae": 0.06985,
+        "fg_top1": 0.45285,
+        "fg_top3": 0.73413,
+        "fg_val_acc": 0.81507
       }
     ],
     "se_resnet": [
@@ -545,61 +591,61 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 99,
-      "mem_used": 18847,
+      "util": 82,
+      "mem_used": 17280,
       "mem_total": 97887,
       "temp": 86,
-      "power": 269.8
+      "power": 270.3
     },
     {
       "host": "snake",
       "idx": 1,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 90,
+      "util": 88,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 83,
-      "power": 199.2
+      "temp": 84,
+      "power": 264.6
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 90,
+      "util": 88,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 72,
-      "power": 181.6
+      "temp": 73,
+      "power": 260.8
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 90,
+      "util": 92,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 75,
-      "power": 195.8
+      "temp": 78,
+      "power": 270.0
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 85,
+      "util": 100,
       "mem_used": 13632,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 212.1
+      "temp": 88,
+      "power": 214.9
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 85,
+      "util": 79,
       "mem_used": 13582,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 216.0
+      "temp": 88,
+      "power": 218.2
     },
     {
       "host": "tiger",
@@ -608,8 +654,8 @@
       "util": 100,
       "mem_used": 13582,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 211.7
+      "temp": 83,
+      "power": 222.8
     },
     {
       "host": "tiger",
@@ -619,7 +665,7 @@
       "mem_used": 13590,
       "mem_total": 49140,
       "temp": 93,
-      "power": 179.9
+      "power": 182.4
     }
   ]
 }

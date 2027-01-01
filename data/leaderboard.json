@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 12:27:11 JST",
-  "phase": "KomaRayNet hits 43.79% FG Top-1 & 80.17% Val at 8.2M pos (2x faster than HybridTx!) | HybridTx hits 83.35% FG Val at 45M!",
+  "updated_at": "2027-01-01 12:31:57 JST",
+  "phase": "Stage 1 8-GPU Training Active: Hybrid-Transformer (snake 4×Blackwell) + SE-ResNet (tiger 4×A6000)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -119,9 +119,9 @@
       "params": "29.2M",
       "measured": true,
       "notes": "20% of S1 (20M pos)! Beat Suisho5-0.2s 3x (+3=2-35, R4244) & crushed Suisho5-10k (+29=2-9)!",
-      "fg_top1": 0.46533,
-      "fg_top3": 0.7485,
-      "fg_val_acc": 0.8335
+      "fg_top1": 0.46722,
+      "fg_top3": 0.75067,
+      "fg_val_acc": 0.83778
     },
     {
       "name": "AobaZero15 (G) (Ref)",
@@ -593,6 +593,22 @@
         "fg_top1": 0.46533,
         "fg_top3": 0.7485,
         "fg_val_acc": 0.8335
+      },
+      {
+        "type": "val",
+        "step": 12000,
+        "positions": 49152000,
+        "loss": 2.21789,
+        "loss_pol": 1.44899,
+        "loss_val": 0.46457,
+        "loss_wdl": 0.47829,
+        "loss_mat": 0.00195,
+        "top1": 0.51981,
+        "top3": 0.80743,
+        "val_mae": 0.06521,
+        "fg_top1": 0.46722,
+        "fg_top3": 0.75067,
+        "fg_val_acc": 0.83778
       }
     ],
     "zero_base": [
@@ -627,6 +643,22 @@
         "fg_top1": 0.4379,
         "fg_top3": 0.71829,
         "fg_val_acc": 0.80166
+      },
+      {
+        "type": "val",
+        "step": 3000,
+        "positions": 12288000,
+        "loss": 2.33137,
+        "loss_pol": 1.55874,
+        "loss_val": 0.4679,
+        "loss_wdl": 0.46858,
+        "loss_mat": 0.00334,
+        "top1": 0.4946,
+        "top3": 0.78241,
+        "val_mae": 0.07185,
+        "fg_top1": 0.44638,
+        "fg_top3": 0.72842,
+        "fg_val_acc": 0.8126
       }
     ],
     "se_resnet": [
@@ -703,41 +735,41 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 83,
-      "mem_used": 19343,
+      "util": 84,
+      "mem_used": 17280,
       "mem_total": 97887,
       "temp": 86,
-      "power": 267.8
+      "power": 269.9
     },
     {
       "host": "snake",
       "idx": 1,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 83,
+      "util": 87,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 83,
-      "power": 266.8
+      "temp": 84,
+      "power": 270.7
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 86,
+      "util": 89,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 73,
-      "power": 257.1
+      "temp": 74,
+      "power": 264.0
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 84,
+      "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
       "temp": 78,
-      "power": 269.4
+      "power": 269.9
     },
     {
       "host": "tiger",
@@ -746,18 +778,18 @@
       "util": 100,
       "mem_used": 13708,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 215.4
+      "temp": 89,
+      "power": 222.2
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 100,
+      "util": 99,
       "mem_used": 13582,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 230.7
+      "temp": 88,
+      "power": 230.9
     },
     {
       "host": "tiger",
@@ -767,17 +799,17 @@
       "mem_used": 13582,
       "mem_total": 49140,
       "temp": 84,
-      "power": 217.3
+      "power": 225.3
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 100,
+      "util": 97,
       "mem_used": 13590,
       "mem_total": 49140,
-      "temp": 92,
-      "power": 181.5
+      "temp": 93,
+      "power": 182.6
     }
   ]
 }

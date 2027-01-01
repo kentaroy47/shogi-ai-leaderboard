@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 14:37:20 JST",
+  "updated_at": "2027-01-01 14:48:50 JST",
   "phase": "Stage 1: KomaRayNet-v2 (snake 4xBlackwell, 252M) + KomaRayMini 8.08MB (m064g 2xRTX 6000 Ada, 120M) | Teacher: 6.8M AobaNNUE Multi-PV (tiger+m192)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1576,84 +1576,64 @@
   ],
   "gpus": [
     {
-      "host": "snake",
-      "idx": 0,
-      "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
-      "mem_used": 29600,
-      "mem_total": 97887,
-      "temp": 86,
-      "power": 270.0
-    },
-    {
-      "host": "snake",
-      "idx": 1,
-      "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
-      "mem_used": 29098,
-      "mem_total": 97887,
-      "temp": 86,
-      "power": 269.6
-    },
-    {
-      "host": "snake",
-      "idx": 2,
-      "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
-      "mem_used": 29098,
-      "mem_total": 97887,
-      "temp": 78,
-      "power": 266.4
-    },
-    {
-      "host": "snake",
-      "idx": 3,
-      "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
-      "mem_used": 29098,
-      "mem_total": 97887,
-      "temp": 81,
-      "power": 268.3
-    },
-    {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 18454,
+      "mem_used": 19010,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 121.3
+      "temp": 85,
+      "power": 99.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 18454,
+      "mem_used": 19010,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 142.0
+      "temp": 79,
+      "power": 138.1
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 91,
+      "util": 18,
       "mem_used": 19012,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 229.3
+      "temp": 76,
+      "power": 171.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 88,
+      "util": 48,
       "mem_used": 19020,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 170.7
+      "temp": 90,
+      "power": 151.8
+    },
+    {
+      "host": "m064g",
+      "idx": 0,
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "util": 100,
+      "mem_used": 20712,
+      "mem_total": 49140,
+      "temp": 81,
+      "power": 299.0
+    },
+    {
+      "host": "m064g",
+      "idx": 1,
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "util": 0,
+      "mem_used": 42110,
+      "mem_total": 49140,
+      "temp": 32,
+      "power": 21.4
     }
   ]
 }

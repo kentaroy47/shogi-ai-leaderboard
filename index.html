@@ -296,15 +296,20 @@ function renderMatches() {
   const ms = DATA.matches || [];
   document.getElementById('match-count').innerText = `${ms.length} matches`;
   document.getElementById('match-body').innerHTML = [...ms].reverse().map(m => {
-    const d = m.elo_diff_a_minus_b;
+    const d = Number(m.elo_diff_a_minus_b ?? m.elo_diff ?? 0);
+    const ci = Number(m.elo_ci95 ?? m.ci95 ?? 0);
+    const w = Number(m.wins_a ?? 0), dr = Number(m.draws ?? 0), l = Number(m.losses_a ?? 0);
+    const sc = m.score_a !== undefined ? Number(m.score_a) : ((w + 0.5 * dr) / Math.max(1, w + dr + l));
+    const plies = m.avg_plies !== undefined ? Number(m.avg_plies).toFixed(1) : '—';
+    const elap = m.elapsed_s !== undefined ? `${Number(m.elapsed_s).toFixed(1)}s` : '—';
     return `<tr>
-      <td><b>${m.engine_a}</b> vs ${m.engine_b}</td>
+      <td><b>${m.engine_a || ''}</b> vs ${m.engine_b || ''}</td>
       <td style="color:var(--muted)">${m.control || ''}</td>
-      <td class="num">+${m.wins_a} =${m.draws} -${m.losses_a}</td>
-      <td class="num">${(m.score_a * 100).toFixed(1)}%</td>
-      <td class="num ${d >= 0 ? 'pos' : 'neg'}">${d >= 0 ? '+' : ''}${d.toFixed(1)} ± ${m.elo_ci95.toFixed(1)}</td>
-      <td class="num">${m.avg_plies}</td>
-      <td class="num">${m.elapsed_s}s</td>
+      <td class="num">+${w} =${dr} -${l}</td>
+      <td class="num">${(sc * 100).toFixed(1)}%</td>
+      <td class="num ${d >= 0 ? 'pos' : 'neg'}">${d >= 0 ? '+' : ''}${d.toFixed(1)} ± ${ci.toFixed(1)}</td>
+      <td class="num">${plies}</td>
+      <td class="num">${elap}</td>
     </tr>`;
   }).join('');
 }
@@ -324,32 +329,40 @@ function renderCurves() {
     return;
   }
 
-  let maxPos = 1e6, maxAcc = 0.60, minAcc = 0.0;
+  let maxPos = 1e6, maxAcc = 0.55, minAcc = 0.35;
   for (const k of keys) {
     for (const pt of curves[k]) {
       if (pt.positions > maxPos) maxPos = pt.positions;
       const a = pt.fg_top1 || pt.top1 || 0;
-      if (a > maxAcc) maxAcc = Math.min(1.0, a + 0.05);
+      if (a > maxAcc) maxAcc = Math.min(1.0, a + 0.03);
+      if (a > 0 && a - 0.03 < minAcc) minAcc = Math.max(0.0, a - 0.03);
     }
   }
-  const padL = 48, padR = 16, padT = 16, padB = 30, W = 600, H = 250;
+  const padL = 48, padR = 20, padT = 16, padB = 30, W = 600, H = 250;
   const xS = p => padL + (p / maxPos) * (W - padL - padR);
-  const yS = v => H - padB - ((v - minAcc) / (maxAcc - minAcc)) * (H - padT - padB);
+  const yS = v => H - padB - ((v - minAcc) / Math.max(0.05, maxAcc - minAcc)) * (H - padT - padB);
 
   let html = '';
   for (let g = 0; g <= 5; g++) {
     const v = minAcc + (maxAcc - minAcc) * (g / 5);
     const y = yS(v);
     html += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#243047" stroke-dasharray="3"/>`;
-    html += `<text x="${padL-6}" y="${y+4}" fill="#8b9bb4" font-size="10" text-anchor="end">${(v*100).toFixed(0)}%</text>`;
+    html += `<text x="${padL-6}" y="${y+4}" fill="#8b9bb4" font-size="10" text-anchor="end">${(v*100).toFixed(1)}%</text>`;
   }
   for (const k of keys) {
     const pts = curves[k].map(pt => `${xS(pt.positions).toFixed(1)},${yS(pt.fg_top1 || pt.top1 || 0).toFixed(1)}`).join(' ');
-    html += `<polyline fill="none" stroke="${colors[k]||'#fff'}" stroke-width="2.6" points="${pts}"/>`;
+    if (curves[k].length >= 2) {
+      html += `<polyline fill="none" stroke="${colors[k]||'#fff'}" stroke-width="2.6" points="${pts}"/>`;
+    }
+    for (const pt of curves[k]) {
+      html += `<circle cx="${xS(pt.positions).toFixed(1)}" cy="${yS(pt.fg_top1 || pt.top1 || 0).toFixed(1)}" r="${curves[k].length === 1 ? 5 : 2.5}" fill="${colors[k]||'#fff'}"/>`;
+    }
     const last = curves[k][curves[k].length - 1];
-    html += `<circle cx="${xS(last.positions).toFixed(1)}" cy="${yS(last.fg_top1 || last.top1 || 0).toFixed(1)}" r="4" fill="${colors[k]||'#fff'}"/>`;
+    const lx = xS(last.positions), ly = yS(last.fg_top1 || last.top1 || 0);
+    html += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4.5" fill="${colors[k]||'#fff'}" stroke="#0b1220" stroke-width="1.5"/>`;
+    html += `<text x="${Math.min(W-padR-4, lx+7).toFixed(1)}" y="${(ly-6).toFixed(1)}" fill="${colors[k]||'#fff'}" font-size="10" font-weight="700">${((last.fg_top1||last.top1||0)*100).toFixed(1)}%</text>`;
   }
-  html += `<text x="${W/2}" y="${H-6}" fill="#8b9bb4" font-size="11" text-anchor="middle">Training Positions Seen (max ${(maxPos/1e6).toFixed(1)}M) · Metric: Top-1 Policy Accuracy</text>`;
+  html += `<text x="${W/2}" y="${H-6}" fill="#8b9bb4" font-size="11" text-anchor="middle">Training Positions Seen (max ${(maxPos/1e6).toFixed(1)}M) · Metric: Floodgate Top-1 Policy Accuracy</text>`;
   svg.innerHTML = html;
 }
 
@@ -420,13 +433,9 @@ async function refresh() {
     DATA = await r.json();
     document.getElementById('phase-txt').innerText = DATA.phase || 'Active';
     document.getElementById('updated-txt').innerText = `Updated: ${DATA.updated_at || ''} (auto-refresh 30s)`;
-    renderKPIs();
-    renderWandb();
-    renderTable();
-    renderMatches();
-    renderCurves();
-    renderEloChart();
-    renderGPUs();
+    for (const fn of [renderKPIs, renderWandb, renderTable, renderMatches, renderCurves, renderEloChart, renderGPUs]) {
+      try { fn(); } catch (err) { console.error(fn.name, err); }
+    }
   } catch (e) {
     document.getElementById('updated-txt').innerText = 'Refresh error: ' + e;
   }

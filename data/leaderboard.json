@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:17:02 JST",
+  "updated_at": "2027-01-01 13:17:54 JST",
   "phase": "HybridTx-100M DONE (FG Top-1 48.51%, Val 85.69%) | P0 MCTS/USI fixes deployed | AobaNNUE MultiPV=4 3M gen running (tiger 52T) | Launching KomaRayNet v2 252M (snake 4xBlackwell)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -254,13 +254,16 @@
     {
       "engine_a": "Ours: KomaRayNet S1-4M (0.2s)",
       "engine_b": "Suisho5 (0.2s)",
+      "control": "go movetime 200 vs go movetime 200 (dragon GPU3)",
+      "games": 30,
       "wins_a": 1,
       "draws": 2,
       "losses_a": 27,
-      "games": 30,
-      "elo_diff": -458.5,
-      "ci95": 268.4,
-      "control": "0.2s/move (dragon GPU3)"
+      "score_a": 0.0667,
+      "elo_diff_a_minus_b": -458.5,
+      "elo_ci95": 268.4,
+      "avg_plies": 114.9,
+      "elapsed_s": 923.3
     },
     {
       "engine_a": "Ours: HybridTx-2026 S1-20M (0.2s)",
@@ -1058,7 +1061,7 @@
       "util": 100,
       "mem_used": 29600,
       "mem_total": 97887,
-      "temp": 86,
+      "temp": 87,
       "power": 270.0
     },
     {
@@ -1069,7 +1072,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 86,
-      "power": 269.7
+      "power": 267.0
     },
     {
       "host": "snake",
@@ -1078,8 +1081,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 77,
-      "power": 271.6
+      "temp": 78,
+      "power": 270.5
     },
     {
       "host": "snake",
@@ -1089,27 +1092,27 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 81,
-      "power": 266.4
+      "power": 267.7
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 16,
+      "util": 9,
       "mem_used": 800,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 192.6
+      "temp": 86,
+      "power": 196.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 6,
+      "util": 9,
       "mem_used": 532,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 190.7
+      "temp": 87,
+      "power": 198.8
     },
     {
       "host": "tiger",
@@ -1119,7 +1122,7 @@
       "mem_used": 5,
       "mem_total": 49140,
       "temp": 59,
-      "power": 30.0
+      "power": 30.2
     },
     {
       "host": "tiger",
@@ -1129,7 +1132,7 @@
       "mem_used": 13,
       "mem_total": 49140,
       "temp": 77,
-      "power": 45.1
+      "power": 44.9
     }
   ]
 }

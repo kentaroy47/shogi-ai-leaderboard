@@ -97,12 +97,12 @@
 
   <div class="card" style="margin-bottom:20px;">
     <h2>
-      <span>🏆 Unified Elo Leaderboard (Reproduced + Official Reference Anchors)</span>
+      <span>🏆 Elo Leaderboard（ローカル実戦実測デフォルト / BalancedPositions2025）</span>
       <div class="filters">
-        <button class="fbtn active" onclick="setFilter('all', this)">All</button>
-        <button class="fbtn" onclick="setFilter('reproduced', this)">Measured Locally</button>
+        <button class="fbtn active" onclick="setFilter('reproduced', this)">Measured Locally (実戦のみ)</button>
         <button class="fbtn" onclick="setFilter('ours', this)">Our GPU Models</button>
-        <button class="fbtn" onclick="setFilter('baseline', this)">Baselines</button>
+        <button class="fbtn" onclick="setFilter('baseline', this)">Measured Baselines</button>
+        <button class="fbtn" onclick="setFilter('all', this)">+ Official Refs (参考値込)</button>
       </div>
     </h2>
     <div class="table-wrap">
@@ -171,13 +171,14 @@
 
 <script>
 let DATA = null;
-let FILTER = 'all';
+let FILTER = 'reproduced';
 
 function setFilter(f, btn) {
   FILTER = f;
   document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   renderTable();
+  renderEloChart();
 }
 
 function catBadge(cat, isGoal) {
@@ -214,7 +215,7 @@ function renderTable() {
   let rows = [...(DATA.leaderboard || [])].sort((a, b) => (b.elo || 0) - (a.elo || 0));
   if (FILTER === 'reproduced') rows = rows.filter(r => r.measured);
   else if (FILTER === 'ours') rows = rows.filter(r => r.cat.startsWith('ours_'));
-  else if (FILTER === 'baseline') rows = rows.filter(r => !r.cat.startsWith('ours_'));
+  else if (FILTER === 'baseline') rows = rows.filter(r => r.measured && !r.cat.startsWith('ours_'));
 
   document.getElementById('lb-body').innerHTML = rows.map((r, i) => {
     const cls = r.cat.startsWith('ours_') ? 'row-ours' : (r.is_goal ? 'row-goal' : '');
@@ -302,7 +303,8 @@ function renderCurves() {
 }
 
 function renderEloChart() {
-  const rows = (DATA.leaderboard || []).filter(r => r.elo && (r.measured || r.is_goal || r.name.includes('dlshogi') || r.name.includes('AobaZero'))).sort((a, b) => b.elo - a.elo).slice(0, 10);
+  const baseRows = (DATA.leaderboard || []).filter(r => r.elo && (FILTER === 'all' ? (r.measured || r.is_goal || r.name.includes('dlshogi') || r.name.includes('AobaZero')) : r.measured));
+  const rows = baseRows.sort((a, b) => b.elo - a.elo).slice(0, 10);
   const svg = document.getElementById('elo-svg');
   if (!rows.length) return;
   const maxE = Math.max(...rows.map(r => r.elo), 4900);

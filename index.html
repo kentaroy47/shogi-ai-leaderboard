@@ -150,6 +150,31 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:20px;">
+    <h2>
+      <span>🪶 Ultra-Lightweight Model Benchmark（≤10 MB クラス / Size-Efficiency）</span>
+      <span class="kpi-sub" id="lw-sub">つようら王11mini (8.5 MB) vs 超軽量自社モデル + フルサイズ基準比較</span>
+    </h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Model / Engine</th>
+            <th>Type</th>
+            <th>Weight Size (MB)</th>
+            <th>Params / Format</th>
+            <th>Est. Elo (0.2s)</th>
+            <th>ΔElo vs Suisho5</th>
+            <th>NPS (pos/s)</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="lw-body"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="grid-2">
     <div class="card">
       <h2><span>📈 Stage 1 & RL Training Curves (3-Architecture Showdown)</span><span class="kpi-sub">Floodgate & Val Top-1 / Loss</span></h2>
@@ -292,6 +317,39 @@ function renderTable() {
   }).join('');
 }
 
+function renderLightweight() {
+  const rows = [...(DATA.lightweight_leaderboard || [])].sort((a, b) => (b.elo || 0) - (a.elo || 0));
+  const tbody = document.getElementById('lw-body');
+  if (!tbody) return;
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;">Lightweight benchmark running...</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map((r, i) => {
+    const isOurs = (r.cat || '').startsWith('ours_');
+    const cls = isOurs ? 'row-ours' : (r.is_ref_lw ? 'row-goal' : '');
+    const eloTxt = r.elo ? `${Math.round(r.elo)}${r.ci ? ` <span style="color:var(--muted);font-size:11px">±${Math.round(r.ci)}</span>` : ''}` : (r.status || 'Evaluating...');
+    const delta = (r.delta_suisho5 !== null && r.delta_suisho5 !== undefined)
+      ? `<span class="${r.delta_suisho5 >= 0 ? 'pos' : 'neg'}">${r.delta_suisho5 >= 0 ? '+' : ''}${Number(r.delta_suisho5).toFixed(1)}</span>`
+      : '—';
+    const nps = r.nps ? Number(r.nps).toLocaleString() : '—';
+    const badge = isOurs
+      ? '<span class="badge b-ours-zb">Ours Ultra-Light</span>'
+      : (r.is_ref_lw ? '<span class="badge b-goal">≤10MB NNUE Ref</span>' : '<span class="badge b-nnue">Full-Size Anchor</span>');
+    return `<tr class="${cls}">
+      <td class="num">${i + 1}</td>
+      <td><b>${r.name || ''}</b></td>
+      <td>${badge}</td>
+      <td class="num"><b>${r.size_mb !== undefined ? Number(r.size_mb).toFixed(1) + ' MB' : '—'}</b></td>
+      <td>${r.params || '—'}</td>
+      <td class="num elo-big">${eloTxt}</td>
+      <td class="num">${delta}</td>
+      <td class="num">${nps}</td>
+      <td style="color:var(--muted)">${r.notes || ''}</td>
+    </tr>`;
+  }).join('');
+}
+
 function renderMatches() {
   const ms = DATA.matches || [];
   document.getElementById('match-count').innerText = `${ms.length} matches`;
@@ -316,8 +374,8 @@ function renderMatches() {
 
 function renderCurves() {
   const curves = DATA.training_curves || {};
-  const colors = { zero_base_v2: '#f472b6', hybrid_transformer: '#38bdf8', zero_base: '#a78bfa', se_resnet: '#34d399' };
-  const labels = { zero_base_v2: 'KomaRayNet v2 (252M)', hybrid_transformer: '2026 Hybrid-Transformer', zero_base: 'KomaRayNet v1 (20M)', se_resnet: 'SE-ResNet-15x256' };
+  const colors = { zero_base_v2: '#f472b6', komaray_mini: '#fb923c', hybrid_transformer: '#38bdf8', zero_base: '#a78bfa', se_resnet: '#34d399' };
+  const labels = { zero_base_v2: 'KomaRayNet v2 (252M)', komaray_mini: 'KomaRayMini (≤8.5MB)', hybrid_transformer: '2026 Hybrid-Transformer', zero_base: 'KomaRayNet v1 (20M)', se_resnet: 'SE-ResNet-15x256' };
   const keys = Object.keys(curves).filter(k => curves[k] && curves[k].length > 0);
   const svg = document.getElementById('curve-svg');
   document.getElementById('curve-legend').innerHTML = keys.map(k =>
@@ -433,7 +491,7 @@ async function refresh() {
     DATA = await r.json();
     document.getElementById('phase-txt').innerText = DATA.phase || 'Active';
     document.getElementById('updated-txt').innerText = `Updated: ${DATA.updated_at || ''} (auto-refresh 30s)`;
-    for (const fn of [renderKPIs, renderWandb, renderTable, renderMatches, renderCurves, renderEloChart, renderGPUs]) {
+    for (const fn of [renderKPIs, renderWandb, renderTable, renderLightweight, renderMatches, renderCurves, renderEloChart, renderGPUs]) {
       try { fn(); } catch (err) { console.error(fn.name, err); }
     }
   } catch (e) {

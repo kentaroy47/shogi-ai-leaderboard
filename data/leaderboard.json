@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:52:33 JST",
+  "updated_at": "2027-01-01 13:53:52 JST",
   "phase": "Stage 1: KomaRayNet v2 (snake 4xBlackwell, 252M pos) | Teacher: AobaNNUE-2026 Multi-PV=4 (tiger 52T CPU) | Eval: tiger GPU 0-1",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -234,6 +234,56 @@
       "control": "Uniform random",
       "measured": true,
       "notes": "Lower bound sanity anchor"
+    }
+  ],
+  "lightweight_leaderboard": [
+    {
+      "name": "TsuyouraOu-11mini (0.2s 1T)",
+      "cat": "baseline_lw_nnue",
+      "is_ref_lw": true,
+      "size_mb": 8.5,
+      "params": "SFNN_ka2_4096_8_64_progress8 (MIT)",
+      "elo": null,
+      "status": "Benchmarking (subagent)...",
+      "delta_suisho5": null,
+      "nps": null,
+      "notes": "2026-10 MIT lightweight NNUE (8.5 MB incl. progress.bin); local 0.2s 1T match running"
+    },
+    {
+      "name": "Ours: KomaRayMini (≤8.5 MB BF16)",
+      "cat": "ours_komaray_mini",
+      "is_ref_lw": false,
+      "size_mb": 8.0,
+      "params": "~4.0M (BF16 ~8MB / INT8 ~4MB)",
+      "elo": null,
+      "status": "Designing (subagent)...",
+      "delta_suisho5": null,
+      "nps": null,
+      "notes": "Zero-base ultra-light GPU/Edge Shogi architecture matching TsuyouraOu-11mini footprint"
+    },
+    {
+      "name": "Suisho5 (0.2s 1T, Full-Size Anchor)",
+      "cat": "baseline_nnue",
+      "is_ref_lw": false,
+      "size_mb": 63.0,
+      "params": "HalfKP 256x2-32-32",
+      "elo": 4626,
+      "ci": 0,
+      "delta_suisho5": 0.0,
+      "nps": 1235012,
+      "notes": "Full-size NNUE scale anchor (63 MB)"
+    },
+    {
+      "name": "Ours: KomaRayNet-v2 S1-50M (Full-Size Ref)",
+      "cat": "ours_zerobase",
+      "is_ref_lw": false,
+      "size_mb": 37.8,
+      "params": "18.9M (BF16)",
+      "elo": 4574,
+      "ci": 113,
+      "delta_suisho5": -52.5,
+      "nps": 19500,
+      "notes": "Full-size KomaRayNet v2 at 49M pos on A6000 (37.8 MB BF16)"
     }
   ],
   "matches": [
@@ -1286,7 +1336,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 85,
-      "power": 267.1
+      "power": 268.6
     },
     {
       "host": "snake",
@@ -1295,8 +1345,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 76,
-      "power": 273.8
+      "temp": 75,
+      "power": 271.0
     },
     {
       "host": "snake",
@@ -1306,7 +1356,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 80,
-      "power": 270.5
+      "power": 273.7
     },
     {
       "host": "tiger",
@@ -1315,18 +1365,18 @@
       "util": 0,
       "mem_used": 800,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 169.2
+      "temp": 85,
+      "power": 174.6
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 38,
+      "util": 0,
       "mem_used": 532,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 182.1
+      "temp": 85,
+      "power": 172.7
     },
     {
       "host": "tiger",
@@ -1335,8 +1385,8 @@
       "util": 0,
       "mem_used": 19010,
       "mem_total": 49140,
-      "temp": 70,
-      "power": 114.7
+      "temp": 69,
+      "power": 113.2
     },
     {
       "host": "tiger",
@@ -1346,7 +1396,7 @@
       "mem_used": 19018,
       "mem_total": 49140,
       "temp": 88,
-      "power": 143.9
+      "power": 126.2
     }
   ]
 }

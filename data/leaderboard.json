@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 14:32:08 JST",
-  "phase": "Stage 1: KomaRayNet v2 (snake 4xBlackwell, 252M pos) | Teacher: AobaNNUE-2026 Multi-PV=4 (tiger 52T CPU) | Eval: tiger GPU 0-1",
+  "updated_at": "2027-01-01 14:37:20 JST",
+  "phase": "Stage 1: KomaRayNet-v2 (snake 4xBlackwell, 252M) + KomaRayMini 8.08MB (m064g 2xRTX 6000 Ada, 120M) | Teacher: 6.8M AobaNNUE Multi-PV (tiger+m192)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -87,9 +87,9 @@
       "params": "18.9M",
       "measured": true,
       "notes": "90M pos snapshot (36% of 252M, unannealed lr=0.74, 120g joint MLE): +24=2-14 vs HybridTx-100M, +19=2-19 vs Suisho5, +10-30 vs AobaNNUE-2026",
-      "fg_top1": 0.48834,
-      "fg_top3": 0.77582,
-      "fg_val_acc": 0.86332
+      "fg_top1": 0.48999,
+      "fg_top3": 0.77518,
+      "fg_val_acc": 0.86311
     },
     {
       "name": "YO9.00git/Shinden3 (Ref)",
@@ -265,13 +265,14 @@
       "name": "Ours: KomaRayMini (≤8.5 MB BF16)",
       "cat": "ours_komaray_mini",
       "is_ref_lw": false,
-      "size_mb": 8.0,
-      "params": "~4.0M (BF16 ~8MB / INT8 ~4MB)",
+      "size_mb": 8.08,
+      "params": "4.04M",
       "elo": null,
       "status": "Designing (subagent)...",
       "delta_suisho5": null,
       "nps": null,
-      "notes": "Zero-base ultra-light GPU/Edge Shogi architecture matching TsuyouraOu-11mini footprint"
+      "notes": "4.040M params (8.08 MB BF16 / 4.04 MB INT8, 0.726 GFLOPs/pos, 4 Gated FlashAttn + 2 Physics blocks). Training Stage 1 (120M) now; Elo vs TsuyouraOu-11mini pending.",
+      "control": "Training on m064g (2x RTX 6000 Ada, 120M pos)"
     },
     {
       "name": "Suisho5 (0.2s 1T, Full-Size Anchor)",
@@ -997,6 +998,22 @@
         "fg_top1": 0.48834,
         "fg_top3": 0.77582,
         "fg_val_acc": 0.86332
+      },
+      {
+        "type": "val",
+        "step": 20000,
+        "positions": 163840000,
+        "loss": 2.1001,
+        "loss_pol": 1.34863,
+        "loss_val": 0.45538,
+        "loss_wdl": 0.45501,
+        "loss_mat": 0.00093,
+        "top1": 0.54559,
+        "top3": 0.83041,
+        "val_mae": 0.05546,
+        "fg_top1": 0.48999,
+        "fg_top3": 0.77518,
+        "fg_val_acc": 0.86311
       }
     ],
     "hybrid_transformer": [
@@ -1565,8 +1582,8 @@
       "util": 100,
       "mem_used": 29600,
       "mem_total": 97887,
-      "temp": 85,
-      "power": 269.9
+      "temp": 86,
+      "power": 270.0
     },
     {
       "host": "snake",
@@ -1575,8 +1592,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 85,
-      "power": 269.8
+      "temp": 86,
+      "power": 269.6
     },
     {
       "host": "snake",
@@ -1585,8 +1602,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 77,
-      "power": 263.9
+      "temp": 78,
+      "power": 266.4
     },
     {
       "host": "snake",
@@ -1596,47 +1613,47 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 81,
-      "power": 270.2
+      "power": 268.3
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 5,
+      "mem_used": 18454,
       "mem_total": 49140,
-      "temp": 82,
-      "power": 51.6
+      "temp": 89,
+      "power": 121.3
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 5,
+      "mem_used": 18454,
       "mem_total": 49140,
-      "temp": 65,
-      "power": 39.9
+      "temp": 87,
+      "power": 142.0
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 67,
-      "mem_used": 19444,
+      "util": 91,
+      "mem_used": 19012,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 228.4
+      "temp": 87,
+      "power": 229.3
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 19,
+      "util": 88,
       "mem_used": 19020,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 150.5
+      "temp": 93,
+      "power": 170.7
     }
   ]
 }

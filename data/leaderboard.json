@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:22:59 JST",
+  "updated_at": "2027-01-01 13:23:24 JST",
   "phase": "BREAKTHROUGH: HybridTx-100M P0-Fix hits R4591 (+18-22 vs Suisho5-0.2s on A6000!) | KomaRayNet v2 21M/252M (snake 4xBlackwell, 33.6k pos/s) | Aoba MultiPV 1.14M/3M",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1108,7 +1108,7 @@
       "mem_used": 29600,
       "mem_total": 97887,
       "temp": 86,
-      "power": 270.0
+      "power": 269.9
     },
     {
       "host": "snake",
@@ -1118,7 +1118,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 84,
-      "power": 269.6
+      "power": 268.4
     },
     {
       "host": "snake",
@@ -1128,7 +1128,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 76,
-      "power": 275.4
+      "power": 269.6
     },
     {
       "host": "snake",
@@ -1137,28 +1137,28 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 81,
-      "power": 270.2
+      "temp": 79,
+      "power": 273.3
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 19,
+      "util": 0,
       "mem_used": 784,
       "mem_total": 49140,
       "temp": 87,
-      "power": 202.2
+      "power": 192.9
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 12,
+      "util": 56,
       "mem_used": 516,
       "mem_total": 49140,
       "temp": 87,
-      "power": 193.9
+      "power": 203.5
     },
     {
       "host": "tiger",
@@ -1177,8 +1177,8 @@
       "util": 0,
       "mem_used": 13,
       "mem_total": 49140,
-      "temp": 77,
-      "power": 44.7
+      "temp": 78,
+      "power": 45.6
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 21:41:26 JST",
+  "updated_at": "2027-01-01 22:01:37 JST",
   "phase": "KomaRayNet-v2 1.03B crosses 50.0% Floodgate Top-1 at 262M pos (25%); V3 MoE beating V2 at step 20k; pooled 118g TRT-FP8-Real = R4811; test_diagattention S2a showdown running",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1630,6 +1630,38 @@
         "fg_top1": 0.49908,
         "fg_top3": 0.78537,
         "fg_val_acc": 0.86904
+      },
+      {
+        "type": "val",
+        "step": 32000,
+        "positions": 262144000,
+        "loss": 2.14068,
+        "loss_pol": 1.35285,
+        "loss_val": 0.47992,
+        "loss_wdl": 0.45248,
+        "loss_mat": 0.00056,
+        "top1": 0.55084,
+        "top3": 0.82901,
+        "val_mae": 0.04357,
+        "fg_top1": 0.49817,
+        "fg_top3": 0.78619,
+        "fg_val_acc": 0.86916
+      },
+      {
+        "type": "val",
+        "step": 34000,
+        "positions": 278528000,
+        "loss": 2.13692,
+        "loss_pol": 1.34906,
+        "loss_val": 0.47998,
+        "loss_wdl": 0.45204,
+        "loss_mat": 0.00054,
+        "top1": 0.55267,
+        "top3": 0.83023,
+        "val_mae": 0.0436,
+        "fg_top1": 0.49878,
+        "fg_top3": 0.78714,
+        "fg_val_acc": 0.86879
       }
     ],
     "komaray_v2_1b": [
@@ -1984,6 +2016,54 @@
         "fg_top1": 0.50311,
         "fg_top3": 0.79126,
         "fg_val_acc": 0.87294
+      },
+      {
+        "type": "val",
+        "step": 46000,
+        "positions": 376832000,
+        "loss": 2.11751,
+        "loss_pol": 1.33142,
+        "loss_val": 0.479,
+        "loss_wdl": 0.45017,
+        "loss_mat": 0.00044,
+        "top1": 0.55606,
+        "top3": 0.83319,
+        "val_mae": 0.04274,
+        "fg_top1": 0.50357,
+        "fg_top3": 0.79184,
+        "fg_val_acc": 0.87335
+      },
+      {
+        "type": "val",
+        "step": 48000,
+        "positions": 393216000,
+        "loss": 2.11371,
+        "loss_pol": 1.32805,
+        "loss_val": 0.47876,
+        "loss_wdl": 0.4497,
+        "loss_mat": 0.00042,
+        "top1": 0.55768,
+        "top3": 0.83447,
+        "val_mae": 0.0424,
+        "fg_top1": 0.50482,
+        "fg_top3": 0.79214,
+        "fg_val_acc": 0.87241
+      },
+      {
+        "type": "val",
+        "step": 50000,
+        "positions": 409600000,
+        "loss": 2.11122,
+        "loss_pol": 1.32565,
+        "loss_val": 0.47869,
+        "loss_wdl": 0.44976,
+        "loss_mat": 0.00043,
+        "top1": 0.55774,
+        "top3": 0.83469,
+        "val_mae": 0.04233,
+        "fg_top1": 0.50488,
+        "fg_top3": 0.79147,
+        "fg_val_acc": 0.87245
       }
     ]
   },
@@ -2020,51 +2100,51 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14344,
+      "util": 93,
+      "mem_used": 14472,
       "mem_total": 49140,
       "temp": 90,
-      "power": 232.1
+      "power": 225.3
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 94,
-      "mem_used": 14532,
+      "util": 99,
+      "mem_used": 14286,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 253.1
+      "temp": 89,
+      "power": 264.9
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14306,
+      "util": 96,
+      "mem_used": 14342,
       "mem_total": 49140,
       "temp": 86,
-      "power": 268.8
+      "power": 264.8
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14312,
+      "util": 99,
+      "mem_used": 14314,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 180.5
+      "temp": 92,
+      "power": 178.9
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 88,
-      "mem_used": 1308,
+      "util": 100,
+      "mem_used": 14460,
       "mem_total": 49140,
       "temp": 81,
-      "power": 297.7
+      "power": 298.9
     },
     {
       "host": "m064g",
@@ -2074,7 +2154,7 @@
       "mem_used": 42110,
       "mem_total": 49140,
       "temp": 31,
-      "power": 21.9
+      "power": 21.2
     }
   ]
 }

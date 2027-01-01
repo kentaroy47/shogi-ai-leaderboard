@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 20:01:17 JST",
+  "updated_at": "2027-01-01 20:19:06 JST",
   "phase": "Milestone: KomaRayNet-v2 S2a (TRT-FP8-Real C++ Ada 0.2s) reaches R4850 (+30=1-28 vs AobaNNUE-2026); 8x RTX 5090 1.03B V2 & V3 MoE training active",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -7,7 +7,7 @@
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: KomaRayNet-v2 S2a (TRT-FP8-Real C++ Ada 0.2s)",
     "best_our_elo": 4850,
-    "total_games": 1698,
+    "total_games": 1758,
     "dataset_size": "1.03B unique pos (tanuki-2024-07 + Hao-d9 + Entering-King)"
   },
   "leaderboard": [
@@ -136,17 +136,17 @@
       "notes": "WCSC31 Winner (HalfKP 256x2-32-32) — Scale Anchor"
     },
     {
-      "name": "Ours: KomaRayMini-8MB S2a (Ada 0.2s)",
+      "name": "Ours: KomaRayMini-8MB S2a (TRT-FP8-Real C++ Ada 0.2s)",
       "cat": "ours_komaray_mini",
       "arch_key": "komaray_mini",
-      "elo": 4528,
-      "ci": 95,
-      "delta_suisho5": -98.5,
-      "control": "0.2s/move 1xRTX 6000 Ada (8.08 MB BF16)",
-      "nps": 47486,
-      "params": "4.04M (8.08 MB)",
+      "elo": 4606,
+      "ci": 90,
+      "delta_suisho5": -20.1,
+      "control": "0.2s/move 1xRTX 6000 Ada (7.71 MB TRT-10 FP8 C++17)",
+      "nps": 66270,
+      "params": "4.04M (7.71 MB TRT-FP8)",
       "measured": true,
-      "notes": "8.08 MB BF16 / 4.04 MB INT8 (47.5k NPS, 100% Tsumeshogi): +20=2-38 (35.0%) vs TsuyouraOu-11mini (8.71 MB, R4635); 58/60 checkmates",
+      "notes": "Zero-Python C++17 TensorRT-10 FP8 (7.71 MB < TsuyouraOu-11mini 8.71 MB, 1024-hcpe real calib, 66.3k pos/s): +26=3-31 (45.8%, -29.0 Elo) vs TsuyouraOu-11mini (+78.5 Elo over PyTorch BF16; 57/60 checkmates)",
       "fg_top1": 0.46484,
       "fg_top3": 0.74741,
       "fg_val_acc": 0.84567
@@ -246,16 +246,30 @@
       "ci": 68
     },
     {
-      "name": "Ours: KomaRayMini-8MB S2a (Ada 0.2s)",
+      "name": "Ours: KomaRayMini-8MB S2a (TRT-FP8-Real C++ Ada 0.2s)",
+      "cat": "ours_komaray_mini",
+      "is_ref_lw": false,
+      "size_mb": 7.71,
+      "params": "4.04M (7.71 MB TRT-FP8)",
+      "elo": 4606,
+      "delta_suisho5": -20.1,
+      "nps": 66270,
+      "notes": "Zero-Python C++17 TensorRT-10 FP8 calibrated on 1,024 real floodgate.hcpe positions (7.71 MB < TsuyouraOu-11mini 8.71 MB): +26=3-31 (45.8%, -29.0 Elo) vs TsuyouraOu-11mini (+78.5 Elo over PyTorch BF16)",
+      "control": "0.2s/move 1xRTX 6000 Ada (TRT-10 FP8 C++17)",
+      "ci": 90,
+      "measured": true
+    },
+    {
+      "name": "Ours: KomaRayMini-8MB S2a (PyTorch BF16 Ada 0.2s)",
       "cat": "ours_komaray_mini",
       "is_ref_lw": false,
       "size_mb": 8.08,
-      "params": "4.04M",
+      "params": "4.04M (8.08 MB BF16)",
       "elo": 4528,
       "delta_suisho5": -98.5,
       "nps": 47486,
-      "notes": "8.08 MB BF16 / 4.04 MB INT8 (47.5k NPS, 100% Tsumeshogi): +20=2-38 (35.0%) vs TsuyouraOu-11mini (8.71 MB, R4635); S2a+ & TensorRT C++17 queued",
-      "control": "0.2s/move 1xRTX 6000 Ada",
+      "notes": "PyTorch BF16 baseline (8.08 MB, 47.5k NPS, 100% Tsumeshogi): +20=2-38 (35.0%) vs TsuyouraOu-11mini (8.71 MB, R4635)",
+      "control": "0.2s/move 1xRTX 6000 Ada (PyTorch BF16)",
       "ci": 95,
       "measured": true
     },
@@ -272,20 +286,34 @@
       "notes": "Full-size NNUE scale anchor (63 MB)"
     },
     {
-      "name": "Ref: Ours KomaRayNet-v2 S2a (Full-Size 18.9M)",
+      "name": "Ref: Ours KomaRayNet-v2 S2a (TRT-FP8-Real 23.3MB)",
       "cat": "ours_zerobase",
       "is_ref_lw": false,
-      "size_mb": 37.8,
-      "params": "18.9M (BF16)",
-      "elo": 4774,
-      "ci": 92,
-      "delta_suisho5": 147.6,
-      "nps": 23391,
-      "notes": "Full-size 18.9M Stage 2a reference (+24=1-35 vs AobaNNUE-2026)",
-      "control": "0.2s/move 1xRTX 6000 Ada"
+      "size_mb": 23.3,
+      "params": "18.9M (23.3 MB TRT-FP8)",
+      "elo": 4850,
+      "ci": 91,
+      "delta_suisho5": 223.5,
+      "nps": 48028,
+      "notes": "Full-size 18.9M Stage 2a reference (+30=1-28, 51.7% vs AobaNNUE-2026)",
+      "control": "0.2s/move 1xRTX 6000 Ada (TRT-10 FP8 C++17)"
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: KomaRayMini-8MB S2a (TRT-FP8-Real C++ Ada 0.2s)",
+      "engine_b": "TsuyouraOu-11mini (8.7MB 0.2s 1T)",
+      "control": "go movetime 200 vs go movetime 200 (m064g RTX 6000 Ada GPU 0, idle CPU, 7.71 MB TRT-10 FP8 1024-hcpe real calib, dfpn=65k, max_plies=240)",
+      "games": 60,
+      "wins_a": 26,
+      "draws": 3,
+      "losses_a": 31,
+      "score_a": 0.4583,
+      "elo_diff_a_minus_b": -29.0,
+      "elo_ci95": 90.2,
+      "avg_plies": 140.1,
+      "elapsed_s": 1278.0
+    },
     {
       "engine_a": "Ours: KomaRayNet-v2 S2a (TRT-FP8-Real C++ Ada 0.2s)",
       "engine_b": "AobaNNUE-2026 (0.2s 1T)",
@@ -1412,6 +1440,38 @@
         "fg_top1": 0.47919,
         "fg_top3": 0.76657,
         "fg_val_acc": 0.84962
+      },
+      {
+        "type": "val",
+        "step": 10000,
+        "positions": 81920000,
+        "loss": 2.21688,
+        "loss_pol": 1.42281,
+        "loss_val": 0.48327,
+        "loss_wdl": 0.46005,
+        "loss_mat": 0.00104,
+        "top1": 0.53439,
+        "top3": 0.81174,
+        "val_mae": 0.0469,
+        "fg_top1": 0.48251,
+        "fg_top3": 0.77069,
+        "fg_val_acc": 0.85267
+      },
+      {
+        "type": "val",
+        "step": 12000,
+        "positions": 98304000,
+        "loss": 2.20402,
+        "loss_pol": 1.41199,
+        "loss_val": 0.48218,
+        "loss_wdl": 0.45741,
+        "loss_mat": 0.00095,
+        "top1": 0.53583,
+        "top3": 0.81592,
+        "val_mae": 0.04575,
+        "fg_top1": 0.48672,
+        "fg_top3": 0.77325,
+        "fg_val_acc": 0.85464
       }
     ],
     "komaray_v2_1b": [
@@ -1542,6 +1602,38 @@
         "fg_top1": 0.49225,
         "fg_top3": 0.77826,
         "fg_val_acc": 0.86204
+      },
+      {
+        "type": "val",
+        "step": 18000,
+        "positions": 147456000,
+        "loss": 2.17545,
+        "loss_pol": 1.38534,
+        "loss_val": 0.48122,
+        "loss_wdl": 0.45447,
+        "loss_mat": 0.00078,
+        "top1": 0.54196,
+        "top3": 0.82208,
+        "val_mae": 0.04539,
+        "fg_top1": 0.49509,
+        "fg_top3": 0.7796,
+        "fg_val_acc": 0.86472
+      },
+      {
+        "type": "val",
+        "step": 20000,
+        "positions": 163840000,
+        "loss": 2.16901,
+        "loss_pol": 1.37883,
+        "loss_val": 0.48123,
+        "loss_wdl": 0.45493,
+        "loss_mat": 0.00071,
+        "top1": 0.54312,
+        "top3": 0.82346,
+        "val_mae": 0.04492,
+        "fg_top1": 0.49585,
+        "fg_top3": 0.78146,
+        "fg_val_acc": 0.86134
       }
     ]
   },
@@ -1578,51 +1670,51 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14306,
+      "util": 95,
+      "mem_used": 14344,
       "mem_total": 49140,
       "temp": 90,
-      "power": 237.3
+      "power": 231.8
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
-      "mem_used": 14322,
+      "util": 91,
+      "mem_used": 13880,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 264.1
+      "temp": 87,
+      "power": 243.3
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 95,
-      "mem_used": 14342,
+      "util": 93,
+      "mem_used": 14134,
       "mem_total": 49140,
       "temp": 86,
-      "power": 263.4
+      "power": 257.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 94,
-      "mem_used": 14500,
+      "util": 99,
+      "mem_used": 14314,
       "mem_total": 49140,
       "temp": 92,
-      "power": 180.6
+      "power": 179.8
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 77,
-      "mem_used": 690,
+      "util": 0,
+      "mem_used": 678,
       "mem_total": 49140,
-      "temp": 71,
-      "power": 167.2
+      "temp": 52,
+      "power": 46.6
     },
     {
       "host": "m064g",
@@ -1631,8 +1723,8 @@
       "util": 0,
       "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 33,
-      "power": 23.3
+      "temp": 35,
+      "power": 21.7
     }
   ]
 }

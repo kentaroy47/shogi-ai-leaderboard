@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 18:09:38 JST",
-  "phase": "Final PyTorch Showdowns (2-GPU Ensemble & KomaRayMini S2a+) running on m064g; TensorRT 10 C++17 engine ready for deployment",
+  "updated_at": "2027-01-01 19:09:27 JST",
+  "phase": "8x RTX 5090 1.03B Stage 1 LIVE: KomaRayNet-v2 (Vast-2) & KomaRayNet-v3 MoE (Vast-1) + m064g TRT-FP8 C++17 Showdown",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -2016,13 +2016,23 @@
   "wandb_project_url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell",
   "wandb_runs": [
     {
+      "key": "komaray_v3_moe_1b",
+      "label": "KomaRayNet-v3 MoE (35.5M/18.9M, 4×RTX 5090, 1.03B LIVE)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/pisgnr3p"
+    },
+    {
+      "key": "komaray_v2_1b",
+      "label": "KomaRayNet-v2 Dense (18.9M, 4×RTX 5090, 1.03B LIVE)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/2riq2mjn"
+    },
+    {
       "key": "zero_base_v2_m064g",
-      "label": "KomaRayNet v2 (18.9M, m064g RTX 6000 Ada, 90M→140M LIVE)",
+      "label": "KomaRayNet v2 (18.9M, m064g RTX 6000 Ada, 90M→115M)",
       "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/w0qzsy7z"
     },
     {
       "key": "komaray_mini",
-      "label": "KomaRayMini (8.08MB, m064g RTX 6000 Ada, 100M LIVE)",
+      "label": "KomaRayMini (8.08MB, m064g RTX 6000 Ada, 100M)",
       "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/75vlsdhg"
     },
     {
@@ -2051,61 +2061,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14342,
+      "util": 92,
+      "mem_used": 13880,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 232.7
+      "temp": 89,
+      "power": 215.6
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 92,
-      "mem_used": 14134,
+      "util": 97,
+      "mem_used": 14342,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 245.8
+      "temp": 88,
+      "power": 262.4
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 91,
-      "mem_used": 14472,
+      "util": 93,
+      "mem_used": 13900,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 264.6
+      "temp": 85,
+      "power": 248.4
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14350,
+      "util": 99,
+      "mem_used": 14314,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 181.3
+      "temp": 92,
+      "power": 182.7
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 20,
-      "mem_used": 932,
+      "util": 36,
+      "mem_used": 678,
       "mem_total": 49140,
-      "temp": 62,
-      "power": 118.7
+      "temp": 74,
+      "power": 190.7
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 24,
-      "mem_used": 43990,
+      "util": 0,
+      "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 59,
-      "power": 130.8
+      "temp": 32,
+      "power": 21.1
     }
   ]
 }

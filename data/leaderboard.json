@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 12:20:09 JST",
-  "phase": "OURS HITS R4244! HybridTx-20M took 3W 2D off Suisho5-0.2s (R4626) | Testing KomaRayNet + HybridTx-33M on dragon GPU3!",
+  "updated_at": "2027-01-01 12:22:14 JST",
+  "phase": "Hybrid-Tx Step 9700 (FG Val 83.00% / Val Top-1 51.2%!) | KomaRayNet 20,990 NPS + 2.2x sample eff! | dragon GPU3 matches running",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -655,71 +655,71 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 85,
-      "mem_used": 18297,
+      "util": 82,
+      "mem_used": 18645,
       "mem_total": 97887,
-      "temp": 86,
-      "power": 269.0
+      "temp": 87,
+      "power": 267.9
     },
     {
       "host": "snake",
       "idx": 1,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 97,
-      "mem_used": 17376,
+      "util": 88,
+      "mem_used": 18681,
       "mem_total": 97887,
-      "temp": 83,
-      "power": 271.1
+      "temp": 86,
+      "power": 267.8
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 98,
+      "util": 84,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 73,
-      "power": 263.2
+      "temp": 77,
+      "power": 257.9
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 88,
+      "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 79,
-      "power": 269.2
+      "temp": 81,
+      "power": 271.1
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 100,
+      "util": 99,
       "mem_used": 13708,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 227.5
+      "temp": 90,
+      "power": 221.7
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
+      "util": 98,
       "mem_used": 13582,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 225.0
+      "temp": 86,
+      "power": 222.1
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 100,
+      "util": 99,
       "mem_used": 13582,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 224.2
+      "temp": 83,
+      "power": 225.7
     },
     {
       "host": "tiger",
@@ -729,7 +729,7 @@
       "mem_used": 13590,
       "mem_total": 49140,
       "temp": 93,
-      "power": 180.9
+      "power": 181.0
     }
   ]
 }

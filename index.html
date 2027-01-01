@@ -264,6 +264,7 @@ function catBadge(cat, isGoal) {
   else if (cat === 'ours_komaray_mini') html = '<span class="badge b-ours-zb">Our KomaRayMini (<=8.5MB)</span>';
   else if (cat === 'ours_ensemble') html = '<span class="badge b-ours-hyb">Our 2-GPU Ensemble</span>';
   else if (cat === 'ours_resnet') html = '<span class="badge b-ours-res">Our SE-ResNet</span>';
+  else if (cat === 'baseline_gpu') html = '<span class="badge b-nnue">Baseline GPU (dlshogi)</span>';
   else if (cat === 'baseline_nnue') html = '<span class="badge b-nnue">Baseline NNUE</span>';
   else if (cat === 'baseline_weak') html = '<span class="badge b-ref">Weak Anchor</span>';
   else html = '<span class="badge b-ref">Official Ref</span>';
@@ -444,6 +445,7 @@ function renderEloChart() {
     else if (r.cat === 'ours_komaray_mini') col = '#fb923c';
     else if (r.cat === 'ours_ensemble') col = '#c084fc';
     else if (r.cat === 'ours_resnet') col = '#34d399';
+    else if (r.cat === 'baseline_gpu') col = '#a78bfa';
     else if (r.cat === 'baseline_nnue') col = '#f59e0b';
     html += `<text x="${padL-8}" y="${y+13}" fill="#cbd5e1" font-size="11" text-anchor="end">${r.name.slice(0, 24)}</text>`;
     html += `<rect x="${padL}" y="${y}" width="${w.toFixed(1)}" height="${barH}" rx="4" fill="${col}" opacity="0.9"/>`;

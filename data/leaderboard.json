@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:57:10 JST",
+  "updated_at": "2027-01-01 13:58:03 JST",
   "phase": "Stage 1: KomaRayNet v2 (snake 4xBlackwell, 252M pos) | Teacher: AobaNNUE-2026 Multi-PV=4 (tiger 52T CPU) | Eval: tiger GPU 0-1",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -7,7 +7,7 @@
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
     "best_our_elo": 4660,
-    "total_games": 1459,
+    "total_games": 1579,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -111,6 +111,18 @@
       "nps": 794333,
       "measured": true,
       "notes": "Official list: R4635 (Bradley-Terry MLE from 240-game 0.2s triangle)"
+    },
+    {
+      "name": "TsuyouraOu-11mini (0.2s 1T, 8.7MB)",
+      "cat": "baseline_nnue",
+      "elo": 4635,
+      "ci": 68,
+      "delta_suisho5": 8.9,
+      "control": "0.2s/move 1T (AVX2)",
+      "nps": 131719,
+      "params": "8.7 MB (SFNN_ka2_4096)",
+      "measured": true,
+      "notes": "2026-10 MIT lightweight NNUE (7.4x smaller than Suisho5): +28=1-31 vs Suisho5, +16=1-43 vs AobaNNUE-2026"
     },
     {
       "name": "Suisho5 (0.2s / 100k Anchor)",
@@ -241,13 +253,13 @@
       "name": "TsuyouraOu-11mini (0.2s 1T)",
       "cat": "baseline_lw_nnue",
       "is_ref_lw": true,
-      "size_mb": 8.5,
+      "size_mb": 8.7,
       "params": "SFNN_ka2_4096_8_64_progress8 (MIT)",
-      "elo": null,
-      "status": "Benchmarking (subagent)...",
-      "delta_suisho5": null,
-      "nps": null,
-      "notes": "2026-10 MIT lightweight NNUE (8.5 MB incl. progress.bin); local 0.2s 1T match running"
+      "elo": 4635,
+      "delta_suisho5": 8.9,
+      "nps": 131719,
+      "notes": "120-game local bench (AVX2 1T, FV_SCALE=24): +28=1-31 vs Suisho5 (64MB), +16=1-43 vs AobaNNUE-2026",
+      "ci": 68
     },
     {
       "name": "Ours: KomaRayMini (≤8.5 MB BF16)",
@@ -608,6 +620,34 @@
       "elo_ci95": 121.4,
       "avg_plies": 128.2,
       "elapsed_s": 446.6
+    },
+    {
+      "engine_a": "TsuyouraOu-11mini (0.2s 1T, 8.7MB)",
+      "engine_b": "Suisho5 (0.2s 1T)",
+      "control": "go movetime 200 (1T AVX2, tiger)",
+      "games": 60,
+      "wins_a": 28,
+      "draws": 1,
+      "losses_a": 31,
+      "score_a": 0.475,
+      "elo_diff_a_minus_b": -17.4,
+      "elo_ci95": 90.0,
+      "avg_plies": 142.0,
+      "elapsed_s": 0.0
+    },
+    {
+      "engine_a": "TsuyouraOu-11mini (0.2s 1T, 8.7MB)",
+      "engine_b": "AobaNNUE-2026 (0.2s 1T)",
+      "control": "go movetime 200 (1T AVX2, tiger)",
+      "games": 60,
+      "wins_a": 16,
+      "draws": 1,
+      "losses_a": 43,
+      "score_a": 0.275,
+      "elo_diff_a_minus_b": -168.4,
+      "elo_ci95": 103.1,
+      "avg_plies": 122.7,
+      "elapsed_s": 0.0
     }
   ],
   "training_curves": {
@@ -1355,7 +1395,7 @@
       "util": 100,
       "mem_used": 29600,
       "mem_total": 97887,
-      "temp": 85,
+      "temp": 86,
       "power": 270.0
     },
     {
@@ -1376,7 +1416,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 77,
-      "power": 271.6
+      "power": 275.7
     },
     {
       "host": "snake",
@@ -1386,47 +1426,47 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 81,
-      "power": 265.8
+      "power": 265.6
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 46,
-      "mem_used": 800,
+      "util": 0,
+      "mem_used": 428,
       "mem_total": 49140,
       "temp": 83,
-      "power": 178.6
+      "power": 142.8
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 532,
+      "mem_used": 428,
       "mem_total": 49140,
-      "temp": 80,
-      "power": 162.4
+      "temp": 82,
+      "power": 143.5
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 32,
-      "mem_used": 19010,
+      "util": 20,
+      "mem_used": 19528,
       "mem_total": 49140,
-      "temp": 76,
-      "power": 143.1
+      "temp": 78,
+      "power": 172.1
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 0,
+      "util": 27,
       "mem_used": 19018,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 128.3
+      "temp": 89,
+      "power": 138.1
     }
   ]
 }

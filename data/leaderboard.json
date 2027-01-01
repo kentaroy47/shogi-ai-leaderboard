@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 22:42:11 JST",
-  "phase": "8×RTX 5090 1.03B LIVE (V2 Base 505M FG 50.70% | V2 Large 34M | 136c Multi-PV 7.7M) + KRZ Stage 0",
+  "updated_at": "2027-01-01 23:21:52 JST",
+  "phase": "8×RTX 5090 1.03B LIVE (V2 Base 598M FG 50.91%/87.92% | V2 Large 97M | 136c Multi-PV 10.0M) + m064g V2-426M & KRZ 15M",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -2176,6 +2176,86 @@
         "fg_top1": 0.50681,
         "fg_top3": 0.79446,
         "fg_val_acc": 0.87763
+      },
+      {
+        "type": "val",
+        "step": 64000,
+        "positions": 524288000,
+        "loss": 2.09984,
+        "loss_pol": 1.3146,
+        "loss_val": 0.47847,
+        "loss_wdl": 0.4499,
+        "loss_mat": 0.00038,
+        "top1": 0.56079,
+        "top3": 0.83722,
+        "val_mae": 0.04178,
+        "fg_top1": 0.50845,
+        "fg_top3": 0.79456,
+        "fg_val_acc": 0.87763
+      },
+      {
+        "type": "val",
+        "step": 66000,
+        "positions": 540672000,
+        "loss": 2.09831,
+        "loss_pol": 1.31322,
+        "loss_val": 0.4784,
+        "loss_wdl": 0.44952,
+        "loss_mat": 0.00037,
+        "top1": 0.56082,
+        "top3": 0.83713,
+        "val_mae": 0.04185,
+        "fg_top1": 0.50842,
+        "fg_top3": 0.79572,
+        "fg_val_acc": 0.87784
+      },
+      {
+        "type": "val",
+        "step": 68000,
+        "positions": 557056000,
+        "loss": 2.09669,
+        "loss_pol": 1.31162,
+        "loss_val": 0.4784,
+        "loss_wdl": 0.44951,
+        "loss_mat": 0.00036,
+        "top1": 0.5614,
+        "top3": 0.83878,
+        "val_mae": 0.04178,
+        "fg_top1": 0.508,
+        "fg_top3": 0.79541,
+        "fg_val_acc": 0.87813
+      },
+      {
+        "type": "val",
+        "step": 70000,
+        "positions": 573440000,
+        "loss": 2.09435,
+        "loss_pol": 1.30949,
+        "loss_val": 0.47826,
+        "loss_wdl": 0.44945,
+        "loss_mat": 0.00035,
+        "top1": 0.56253,
+        "top3": 0.83926,
+        "val_mae": 0.04158,
+        "fg_top1": 0.50934,
+        "fg_top3": 0.79578,
+        "fg_val_acc": 0.87776
+      },
+      {
+        "type": "val",
+        "step": 72000,
+        "positions": 589824000,
+        "loss": 2.09322,
+        "loss_pol": 1.30828,
+        "loss_val": 0.47828,
+        "loss_wdl": 0.44973,
+        "loss_mat": 0.00035,
+        "top1": 0.56216,
+        "top3": 0.84018,
+        "val_mae": 0.04161,
+        "fg_top1": 0.50909,
+        "fg_top3": 0.79703,
+        "fg_val_acc": 0.8792
       }
     ],
     "komaray_v2_large_1b": [
@@ -2210,6 +2290,70 @@
         "fg_top1": 0.47144,
         "fg_top3": 0.75684,
         "fg_val_acc": 0.82515
+      },
+      {
+        "type": "val",
+        "step": 6000,
+        "positions": 49152000,
+        "loss": 2.24936,
+        "loss_pol": 1.45125,
+        "loss_val": 0.48556,
+        "loss_wdl": 0.46376,
+        "loss_mat": 0.00147,
+        "top1": 0.52554,
+        "top3": 0.80707,
+        "val_mae": 0.04999,
+        "fg_top1": 0.4808,
+        "fg_top3": 0.76544,
+        "fg_val_acc": 0.84654
+      },
+      {
+        "type": "val",
+        "step": 8000,
+        "positions": 65536000,
+        "loss": 2.22432,
+        "loss_pol": 1.42761,
+        "loss_val": 0.48463,
+        "loss_wdl": 0.46381,
+        "loss_mat": 0.0013,
+        "top1": 0.53073,
+        "top3": 0.8114,
+        "val_mae": 0.04911,
+        "fg_top1": 0.48383,
+        "fg_top3": 0.77026,
+        "fg_val_acc": 0.85546
+      },
+      {
+        "type": "val",
+        "step": 10000,
+        "positions": 81920000,
+        "loss": 2.20534,
+        "loss_pol": 1.4107,
+        "loss_val": 0.48343,
+        "loss_wdl": 0.46231,
+        "loss_mat": 0.00104,
+        "top1": 0.53378,
+        "top3": 0.8154,
+        "val_mae": 0.04736,
+        "fg_top1": 0.48694,
+        "fg_top3": 0.77371,
+        "fg_val_acc": 0.85879
+      },
+      {
+        "type": "val",
+        "step": 12000,
+        "positions": 98304000,
+        "loss": 2.18988,
+        "loss_pol": 1.39741,
+        "loss_val": 0.48223,
+        "loss_wdl": 0.45992,
+        "loss_mat": 0.00095,
+        "top1": 0.53482,
+        "top3": 0.82001,
+        "val_mae": 0.0461,
+        "fg_top1": 0.49109,
+        "fg_top3": 0.77667,
+        "fg_val_acc": 0.85986
       }
     ]
   },
@@ -2251,61 +2395,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14344,
+      "util": 99,
+      "mem_used": 14306,
       "mem_total": 49140,
       "temp": 91,
-      "power": 234.7
+      "power": 234.5
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 93,
-      "mem_used": 14512,
+      "util": 94,
+      "mem_used": 14336,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 249.3
+      "temp": 89,
+      "power": 260.3
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14278,
+      "util": 96,
+      "mem_used": 14336,
       "mem_total": 49140,
       "temp": 87,
-      "power": 268.0
+      "power": 266.4
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14350,
+      "util": 99,
+      "mem_used": 14314,
       "mem_total": 49140,
       "temp": 93,
-      "power": 178.9
+      "power": 176.8
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 98,
-      "mem_used": 13916,
+      "util": 24,
+      "mem_used": 678,
       "mem_total": 49140,
-      "temp": 83,
-      "power": 299.4
+      "temp": 77,
+      "power": 172.2
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 0,
-      "mem_used": 42110,
+      "util": 100,
+      "mem_used": 17368,
       "mem_total": 49140,
-      "temp": 33,
-      "power": 21.4
+      "temp": 82,
+      "power": 299.1
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 12:47:22 JST",
+  "updated_at": "2027-01-01 12:56:00 JST",
   "phase": "Stage 1 Active: HybridTx 70M/100M (snake 4×Blackwell) | KomaRayNet 20.5M saved (migrating off 93°C tiger → snake) | Carbon Review P0 fixes queued",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Ours: HybridTx-2026 S1-20M (0.2s)",
-    "best_our_elo": 4244,
-    "total_games": 1209,
+    "best_our_name": "Ours: HybridTx-2026 S1-37M (0.2s)",
+    "best_our_elo": 4325,
+    "total_games": 1239,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -108,6 +108,22 @@
       "notes": "WCSC31 Winner (HalfKP 256x2-32-32) — Scale Anchor"
     },
     {
+      "name": "Ours: HybridTx-2026 S1-37M (0.2s)",
+      "cat": "ours_hybrid",
+      "arch_key": "hybrid_transformer",
+      "elo": 4325,
+      "ci": 246,
+      "delta_suisho5": -301.3,
+      "control": "0.2s/move 1xBlackwell",
+      "nps": 14800,
+      "params": "29.2M",
+      "measured": true,
+      "notes": "37% of S1 (36.9M pos, pre-P0-fix)! Beat Suisho5-0.2s 4x (+4=1-25, R4325, +81 Elo vs 20M)!",
+      "fg_top1": 0.47986,
+      "fg_top3": 0.76297,
+      "fg_val_acc": 0.85102
+    },
+    {
       "name": "Ours: HybridTx-2026 S1-20M (0.2s)",
       "cat": "ours_hybrid",
       "arch_key": "hybrid_transformer",
@@ -119,9 +135,9 @@
       "params": "29.2M",
       "measured": true,
       "notes": "20% of S1 (20M pos)! Beat Suisho5-0.2s 3x (+3=2-35, R4244) & crushed Suisho5-10k (+29=2-9)!",
-      "fg_top1": 0.47635,
-      "fg_top3": 0.76093,
-      "fg_val_acc": 0.84452
+      "fg_top1": 0.47986,
+      "fg_top3": 0.76297,
+      "fg_val_acc": 0.85102
     },
     {
       "name": "Ours: KomaRayNet S1-4M (0.2s)",
@@ -221,6 +237,20 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: HybridTx-2026 S1-37M (0.2s)",
+      "engine_b": "Suisho5 (0.2s)",
+      "control": "go movetime 200 vs go movetime 200 (dragon GPU3)",
+      "games": 30,
+      "wins_a": 4,
+      "draws": 1,
+      "losses_a": 25,
+      "score_a": 0.15,
+      "elo_diff_a_minus_b": -301.3,
+      "elo_ci95": 245.7,
+      "avg_plies": 118.4,
+      "elapsed_s": 675.4
+    },
     {
       "engine_a": "Ours: KomaRayNet S1-4M (0.2s)",
       "engine_b": "Suisho5 (0.2s)",
@@ -716,6 +746,54 @@
         "fg_top1": 0.47635,
         "fg_top3": 0.76093,
         "fg_val_acc": 0.84452
+      },
+      {
+        "type": "val",
+        "step": 18000,
+        "positions": 73728000,
+        "loss": 2.16605,
+        "loss_pol": 1.40044,
+        "loss_val": 0.46184,
+        "loss_wdl": 0.48431,
+        "loss_mat": 0.00142,
+        "top1": 0.53271,
+        "top3": 0.81769,
+        "val_mae": 0.06141,
+        "fg_top1": 0.47906,
+        "fg_top3": 0.76236,
+        "fg_val_acc": 0.84485
+      },
+      {
+        "type": "val",
+        "step": 19000,
+        "positions": 77824000,
+        "loss": 2.15902,
+        "loss_pol": 1.39488,
+        "loss_val": 0.4612,
+        "loss_wdl": 0.48092,
+        "loss_mat": 0.00139,
+        "top1": 0.53299,
+        "top3": 0.8187,
+        "val_mae": 0.0606,
+        "fg_top1": 0.4783,
+        "fg_top3": 0.76309,
+        "fg_val_acc": 0.84905
+      },
+      {
+        "type": "val",
+        "step": 20000,
+        "positions": 81920000,
+        "loss": 2.1535,
+        "loss_pol": 1.39119,
+        "loss_val": 0.46049,
+        "loss_wdl": 0.4758,
+        "loss_mat": 0.00139,
+        "top1": 0.53403,
+        "top3": 0.81931,
+        "val_mae": 0.05983,
+        "fg_top1": 0.47986,
+        "fg_top3": 0.76297,
+        "fg_val_acc": 0.85102
       }
     ],
     "zero_base": [
@@ -874,11 +952,11 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 99,
+      "util": 98,
       "mem_used": 17280,
       "mem_total": 97887,
       "temp": 86,
-      "power": 270.0
+      "power": 269.9
     },
     {
       "host": "snake",
@@ -887,28 +965,28 @@
       "util": 98,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 85,
-      "power": 269.9
+      "temp": 86,
+      "power": 272.3
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 91,
+      "util": 87,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 75,
-      "power": 261.9
+      "temp": 77,
+      "power": 261.3
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 87,
+      "util": 85,
       "mem_used": 17376,
       "mem_total": 97887,
       "temp": 81,
-      "power": 266.9
+      "power": 269.9
     },
     {
       "host": "tiger",
@@ -917,8 +995,8 @@
       "util": 0,
       "mem_used": 5,
       "mem_total": 49140,
-      "temp": 76,
-      "power": 48.4
+      "temp": 62,
+      "power": 41.3
     },
     {
       "host": "tiger",
@@ -927,8 +1005,8 @@
       "util": 0,
       "mem_used": 5,
       "mem_total": 49140,
-      "temp": 71,
-      "power": 44.4
+      "temp": 57,
+      "power": 37.0
     },
     {
       "host": "tiger",
@@ -937,8 +1015,8 @@
       "util": 0,
       "mem_used": 5,
       "mem_total": 49140,
-      "temp": 70,
-      "power": 34.9
+      "temp": 51,
+      "power": 28.6
     },
     {
       "host": "tiger",
@@ -947,8 +1025,8 @@
       "util": 0,
       "mem_used": 13,
       "mem_total": 49140,
-      "temp": 70,
-      "power": 39.3
+      "temp": 64,
+      "power": 36.6
     }
   ]
 }

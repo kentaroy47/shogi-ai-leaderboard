@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 21:01:47 JST",
+  "updated_at": "2027-01-01 21:34:24 JST",
   "phase": "KomaRayNet-v2 1.03B crosses 50.0% Floodgate Top-1 at 262M pos (25%); V3 MoE beating V2 at step 20k; pooled 118g TRT-FP8-Real = R4811; test_diagattention S2a showdown running",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1550,6 +1550,70 @@
         "fg_top1": 0.49347,
         "fg_top3": 0.78006,
         "fg_val_acc": 0.86221
+      },
+      {
+        "type": "val",
+        "step": 22000,
+        "positions": 180224000,
+        "loss": 2.16067,
+        "loss_pol": 1.37236,
+        "loss_val": 0.48027,
+        "loss_wdl": 0.45207,
+        "loss_mat": 0.00067,
+        "top1": 0.54514,
+        "top3": 0.82651,
+        "val_mae": 0.04415,
+        "fg_top1": 0.49271,
+        "fg_top3": 0.78207,
+        "fg_val_acc": 0.8634
+      },
+      {
+        "type": "val",
+        "step": 24000,
+        "positions": 196608000,
+        "loss": 2.15587,
+        "loss_pol": 1.36736,
+        "loss_val": 0.48033,
+        "loss_wdl": 0.45279,
+        "loss_mat": 0.00065,
+        "top1": 0.54727,
+        "top3": 0.82474,
+        "val_mae": 0.04382,
+        "fg_top1": 0.49417,
+        "fg_top3": 0.78421,
+        "fg_val_acc": 0.8657
+      },
+      {
+        "type": "val",
+        "step": 26000,
+        "positions": 212992000,
+        "loss": 2.15,
+        "loss_pol": 1.36169,
+        "loss_val": 0.48015,
+        "loss_wdl": 0.45326,
+        "loss_mat": 0.00063,
+        "top1": 0.54837,
+        "top3": 0.827,
+        "val_mae": 0.04367,
+        "fg_top1": 0.49487,
+        "fg_top3": 0.78406,
+        "fg_val_acc": 0.86657
+      },
+      {
+        "type": "val",
+        "step": 28000,
+        "positions": 229376000,
+        "loss": 2.14737,
+        "loss_pol": 1.35912,
+        "loss_val": 0.4801,
+        "loss_wdl": 0.45336,
+        "loss_mat": 0.00062,
+        "top1": 0.5498,
+        "top3": 0.82852,
+        "val_mae": 0.04389,
+        "fg_top1": 0.49698,
+        "fg_top3": 0.785,
+        "fg_val_acc": 0.8669
       }
     ],
     "komaray_v2_1b": [
@@ -1808,6 +1872,86 @@
         "fg_top1": 0.50015,
         "fg_top3": 0.78625,
         "fg_val_acc": 0.86821
+      },
+      {
+        "type": "val",
+        "step": 34000,
+        "positions": 278528000,
+        "loss": 2.13627,
+        "loss_pol": 1.34878,
+        "loss_val": 0.47979,
+        "loss_wdl": 0.45151,
+        "loss_mat": 0.00054,
+        "top1": 0.54968,
+        "top3": 0.83142,
+        "val_mae": 0.04366,
+        "fg_top1": 0.50037,
+        "fg_top3": 0.78705,
+        "fg_val_acc": 0.87006
+      },
+      {
+        "type": "val",
+        "step": 36000,
+        "positions": 294912000,
+        "loss": 2.13215,
+        "loss_pol": 1.34526,
+        "loss_val": 0.47947,
+        "loss_wdl": 0.45074,
+        "loss_mat": 0.00051,
+        "top1": 0.55222,
+        "top3": 0.82968,
+        "val_mae": 0.0434,
+        "fg_top1": 0.50089,
+        "fg_top3": 0.78806,
+        "fg_val_acc": 0.86867
+      },
+      {
+        "type": "val",
+        "step": 38000,
+        "positions": 311296000,
+        "loss": 2.12822,
+        "loss_pol": 1.3415,
+        "loss_val": 0.47936,
+        "loss_wdl": 0.45069,
+        "loss_mat": 0.00051,
+        "top1": 0.55356,
+        "top3": 0.82993,
+        "val_mae": 0.04315,
+        "fg_top1": 0.50299,
+        "fg_top3": 0.78912,
+        "fg_val_acc": 0.86994
+      },
+      {
+        "type": "val",
+        "step": 40000,
+        "positions": 327680000,
+        "loss": 2.12513,
+        "loss_pol": 1.33842,
+        "loss_val": 0.47935,
+        "loss_wdl": 0.45081,
+        "loss_mat": 0.0005,
+        "top1": 0.55551,
+        "top3": 0.83121,
+        "val_mae": 0.04297,
+        "fg_top1": 0.50226,
+        "fg_top3": 0.78912,
+        "fg_val_acc": 0.87249
+      },
+      {
+        "type": "val",
+        "step": 42000,
+        "positions": 344064000,
+        "loss": 2.12319,
+        "loss_pol": 1.33642,
+        "loss_val": 0.47935,
+        "loss_wdl": 0.45113,
+        "loss_mat": 0.00048,
+        "top1": 0.5556,
+        "top3": 0.83261,
+        "val_mae": 0.0429,
+        "fg_top1": 0.50345,
+        "fg_top3": 0.79083,
+        "fg_val_acc": 0.87233
       }
     ]
   },
@@ -1844,51 +1988,51 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14306,
+      "util": 95,
+      "mem_used": 14344,
       "mem_total": 49140,
       "temp": 90,
-      "power": 238.1
+      "power": 233.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14286,
+      "util": 92,
+      "mem_used": 14134,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 263.1
+      "temp": 88,
+      "power": 244.4
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14344,
+      "util": 97,
+      "mem_used": 14304,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 262.5
+      "temp": 85,
+      "power": 268.7
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
-      "mem_used": 14352,
+      "util": 95,
+      "mem_used": 14482,
       "mem_total": 49140,
       "temp": 93,
-      "power": 181.7
+      "power": 181.1
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 70,
-      "mem_used": 704,
+      "util": 90,
+      "mem_used": 1308,
       "mem_total": 49140,
-      "temp": 70,
-      "power": 194.4
+      "temp": 82,
+      "power": 296.9
     },
     {
       "host": "m064g",
@@ -1897,8 +2041,8 @@
       "util": 0,
       "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 31,
-      "power": 21.2
+      "temp": 32,
+      "power": 21.8
     }
   ]
 }

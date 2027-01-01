@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 20:19:06 JST",
+  "updated_at": "2027-01-01 20:41:27 JST",
   "phase": "Milestone: KomaRayNet-v2 S2a (TRT-FP8-Real C++ Ada 0.2s) reaches R4850 (+30=1-28 vs AobaNNUE-2026); 8x RTX 5090 1.03B V2 & V3 MoE training active",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1472,6 +1472,38 @@
         "fg_top1": 0.48672,
         "fg_top3": 0.77325,
         "fg_val_acc": 0.85464
+      },
+      {
+        "type": "val",
+        "step": 14000,
+        "positions": 114688000,
+        "loss": 2.19391,
+        "loss_pol": 1.40273,
+        "loss_val": 0.48179,
+        "loss_wdl": 0.45574,
+        "loss_mat": 0.00086,
+        "top1": 0.53793,
+        "top3": 0.81873,
+        "val_mae": 0.04543,
+        "fg_top1": 0.48837,
+        "fg_top3": 0.7746,
+        "fg_val_acc": 0.85616
+      },
+      {
+        "type": "val",
+        "step": 16000,
+        "positions": 131072000,
+        "loss": 2.18438,
+        "loss_pol": 1.3943,
+        "loss_val": 0.48121,
+        "loss_wdl": 0.45424,
+        "loss_mat": 0.00082,
+        "top1": 0.53946,
+        "top3": 0.82016,
+        "val_mae": 0.04507,
+        "fg_top1": 0.48959,
+        "fg_top3": 0.77652,
+        "fg_val_acc": 0.85892
       }
     ],
     "komaray_v2_1b": [
@@ -1634,6 +1666,54 @@
         "fg_top1": 0.49585,
         "fg_top3": 0.78146,
         "fg_val_acc": 0.86134
+      },
+      {
+        "type": "val",
+        "step": 22000,
+        "positions": 180224000,
+        "loss": 2.16173,
+        "loss_pol": 1.37222,
+        "loss_val": 0.48084,
+        "loss_wdl": 0.45433,
+        "loss_mat": 0.00068,
+        "top1": 0.54468,
+        "top3": 0.82452,
+        "val_mae": 0.04443,
+        "fg_top1": 0.4953,
+        "fg_top3": 0.78235,
+        "fg_val_acc": 0.86208
+      },
+      {
+        "type": "val",
+        "step": 24000,
+        "positions": 196608000,
+        "loss": 2.15646,
+        "loss_pol": 1.36706,
+        "loss_val": 0.48073,
+        "loss_wdl": 0.45477,
+        "loss_mat": 0.00063,
+        "top1": 0.54828,
+        "top3": 0.82605,
+        "val_mae": 0.0441,
+        "fg_top1": 0.49792,
+        "fg_top3": 0.78342,
+        "fg_val_acc": 0.86521
+      },
+      {
+        "type": "val",
+        "step": 26000,
+        "positions": 212992000,
+        "loss": 2.15179,
+        "loss_pol": 1.36279,
+        "loss_val": 0.48053,
+        "loss_wdl": 0.45418,
+        "loss_mat": 0.00059,
+        "top1": 0.54834,
+        "top3": 0.82654,
+        "val_mae": 0.04397,
+        "fg_top1": 0.49805,
+        "fg_top3": 0.78436,
+        "fg_val_acc": 0.86439
       }
     ]
   },
@@ -1670,51 +1750,51 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 95,
-      "mem_used": 14344,
+      "util": 93,
+      "mem_used": 13880,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 231.8
+      "temp": 89,
+      "power": 203.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 91,
-      "mem_used": 13880,
+      "util": 99,
+      "mem_used": 14284,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 243.3
+      "temp": 89,
+      "power": 260.7
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 93,
-      "mem_used": 14134,
+      "util": 98,
+      "mem_used": 14326,
       "mem_total": 49140,
       "temp": 86,
-      "power": 257.6
+      "power": 268.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
+      "util": 98,
       "mem_used": 14314,
       "mem_total": 49140,
       "temp": 92,
-      "power": 179.8
+      "power": 172.5
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
       "util": 0,
-      "mem_used": 678,
+      "mem_used": 742,
       "mem_total": 49140,
-      "temp": 52,
-      "power": 46.6
+      "temp": 68,
+      "power": 83.8
     },
     {
       "host": "m064g",
@@ -1723,8 +1803,8 @@
       "util": 0,
       "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 35,
-      "power": 21.7
+      "temp": 34,
+      "power": 21.2
     }
   ]
 }

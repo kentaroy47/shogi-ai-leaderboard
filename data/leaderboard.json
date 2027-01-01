@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01 12:01:59 JST",
-  "phase": "Stage 1 8-GPU Training Active: Hybrid-Transformer (snake 4×Blackwell) + SE-ResNet (tiger 4×A6000)",
+  "updated_at": "2027-01-01 12:07:06 JST",
+  "phase": "Stage 1 Active: Hybrid-Tx step 4500 (FG Val 80.31%) + SE-ResNet step 3200 | dragon GPU3 eval ready soon",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
@@ -405,6 +405,38 @@
         "fg_top1": 0.41632,
         "fg_top3": 0.69568,
         "fg_val_acc": 0.79368
+      },
+      {
+        "type": "val",
+        "step": 3000,
+        "positions": 12288000,
+        "loss": 2.43235,
+        "loss_pol": 1.64045,
+        "loss_val": 0.47797,
+        "loss_wdl": 0.49557,
+        "loss_mat": 0.00404,
+        "top1": 0.47748,
+        "top3": 0.76157,
+        "val_mae": 0.07832,
+        "fg_top1": 0.42734,
+        "fg_top3": 0.70721,
+        "fg_val_acc": 0.79529
+      },
+      {
+        "type": "val",
+        "step": 4000,
+        "positions": 16384000,
+        "loss": 2.38292,
+        "loss_pol": 1.59448,
+        "loss_val": 0.47561,
+        "loss_wdl": 0.49646,
+        "loss_mat": 0.00367,
+        "top1": 0.48761,
+        "top3": 0.7713,
+        "val_mae": 0.07574,
+        "fg_top1": 0.43518,
+        "fg_top3": 0.71664,
+        "fg_val_acc": 0.80314
       }
     ],
     "se_resnet": [
@@ -439,6 +471,22 @@
         "fg_top1": 0.41107,
         "fg_top3": 0.68805,
         "fg_val_acc": 0.77937
+      },
+      {
+        "type": "val",
+        "step": 3000,
+        "positions": 12288000,
+        "loss": 2.4766,
+        "loss_pol": 1.68367,
+        "loss_val": 0.4754,
+        "loss_wdl": 0.47368,
+        "loss_mat": 0.05846,
+        "top1": 0.46826,
+        "top3": 0.75482,
+        "val_mae": 0.07983,
+        "fg_top1": 0.42264,
+        "fg_top3": 0.70248,
+        "fg_val_acc": 0.79496
       }
     ]
   },
@@ -460,51 +508,51 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
-      "mem_used": 23784,
+      "util": 98,
+      "mem_used": 17280,
       "mem_total": 97887,
       "temp": 86,
-      "power": 270.4
+      "power": 271.7
     },
     {
       "host": "snake",
       "idx": 1,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
+      "util": 87,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 79,
-      "power": 136.3
+      "temp": 86,
+      "power": 270.0
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
+      "util": 92,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 68,
-      "power": 112.1
+      "temp": 76,
+      "power": 265.8
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 100,
+      "util": 95,
       "mem_used": 17376,
       "mem_total": 97887,
-      "temp": 73,
-      "power": 134.5
+      "temp": 80,
+      "power": 270.0
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
+      "util": 91,
       "mem_used": 5260,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 220.6
+      "temp": 89,
+      "power": 223.1
     },
     {
       "host": "tiger",
@@ -514,7 +562,7 @@
       "mem_used": 5208,
       "mem_total": 49140,
       "temp": 85,
-      "power": 236.2
+      "power": 225.9
     },
     {
       "host": "tiger",
@@ -524,7 +572,7 @@
       "mem_used": 5208,
       "mem_total": 49140,
       "temp": 85,
-      "power": 228.7
+      "power": 222.7
     },
     {
       "host": "tiger",
@@ -534,7 +582,7 @@
       "mem_used": 5216,
       "mem_total": 49140,
       "temp": 93,
-      "power": 182.2
+      "power": 179.1
     }
   ]
 }

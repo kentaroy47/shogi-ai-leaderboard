@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 16:11:21 JST",
-  "phase": "Stage 1: KomaRayNet-v2 (snake 4xBlackwell, 252M) + KomaRayMini 8.08MB (m064g 2xRTX 6000 Ada, 120M) | Teacher: 6.8M AobaNNUE Multi-PV (tiger+m192)",
+  "updated_at": "2027-01-01 16:51:37 JST",
+  "phase": "Stage 2a Eval: KomaRayNet-v2 S2a hit R4774 (+24=1-35 vs AobaNNUE-2026, -64 Elo to goal) | Running KomaRayMini-8MB vs TsuyouraOu-11mini",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Ours: KomaRayNet-v2 S1-90M (A6000 0.2s)",
-    "best_our_elo": 4668,
-    "total_games": 1699,
+    "best_our_name": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
+    "best_our_elo": 4774,
+    "total_games": 1759,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -55,6 +55,22 @@
       "notes": "+183 Elo vs Suisho5-100k, +108 vs tanuki-dr4-100k"
     },
     {
+      "name": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
+      "cat": "ours_zerobase",
+      "arch_key": "zero_base_v2",
+      "elo": 4774,
+      "ci": 92,
+      "delta_suisho5": 147.6,
+      "control": "0.2s/move 1xRTX 6000 Ada",
+      "nps": 23391,
+      "params": "18.9M",
+      "measured": true,
+      "notes": "Stage 1 (115M) + Stage 2a 5.12M AobaNNUE Multi-PV=4 distillation (dfpn=65k, B=16): +24=1-35 (40.8%, -64.4 Elo) vs AobaNNUE-2026 (59/60 checkmates)",
+      "fg_top1": 0.48999,
+      "fg_top3": 0.77518,
+      "fg_val_acc": 0.86311
+    },
+    {
       "name": "tanuki-dr4 (100k nodes)",
       "cat": "baseline_nnue",
       "elo": 4745,
@@ -74,22 +90,6 @@
       "control": "Official GPU Ref",
       "measured": false,
       "notes": "GPU DL benchmark reference"
-    },
-    {
-      "name": "Ours: KomaRayNet-v2 S1-90M (A6000 0.2s)",
-      "cat": "ours_zerobase",
-      "arch_key": "zero_base_v2",
-      "elo": 4668,
-      "ci": 68,
-      "delta_suisho5": 41.8,
-      "control": "0.2s/move 1xA6000",
-      "nps": 19500,
-      "params": "18.9M",
-      "measured": true,
-      "notes": "90M pos snapshot (36% of 252M, unannealed lr=0.74, 120g joint MLE): +24=2-14 vs HybridTx-100M, +19=2-19 vs Suisho5, +10-30 vs AobaNNUE-2026",
-      "fg_top1": 0.48999,
-      "fg_top3": 0.77518,
-      "fg_val_acc": 0.86311
     },
     {
       "name": "YO9.00git/Shinden3 (Ref)",
@@ -287,19 +287,34 @@
       "notes": "Full-size NNUE scale anchor (63 MB)"
     },
     {
-      "name": "Ours: KomaRayNet-v2 S1-90M (Full-Size Ref)",
+      "name": "Ref: Ours KomaRayNet-v2 S2a (Full-Size 18.9M)",
       "cat": "ours_zerobase",
       "is_ref_lw": false,
       "size_mb": 37.8,
       "params": "18.9M (BF16)",
-      "elo": 4668,
-      "ci": 68,
-      "delta_suisho5": 41.8,
+      "elo": 4774,
+      "ci": 92,
+      "delta_suisho5": 147.6,
       "nps": 19500,
-      "notes": "Full-size KomaRayNet v2 at 90M pos on A6000 (37.8 MB BF16): +19=2-19 vs Suisho5-0.2s"
+      "notes": "Full-size 18.9M Stage 2a reference (+24=1-35 vs AobaNNUE-2026)",
+      "control": "0.2s/move 1xRTX 6000 Ada"
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
+      "engine_b": "AobaNNUE-2026 (0.2s 1T)",
+      "control": "go movetime 200 vs go movetime 200 (m064g RTX 6000 Ada GPU 0, idle CPU, dfpn=65k, max_plies=240)",
+      "games": 60,
+      "wins_a": 24,
+      "draws": 1,
+      "losses_a": 35,
+      "score_a": 0.4083,
+      "elo_diff_a_minus_b": -64.4,
+      "elo_ci95": 91.7,
+      "avg_plies": 133.5,
+      "elapsed_s": 1203.7
+    },
     {
       "engine_a": "Ours: KomaRayNet-v2 S1-90M (A6000 0.2s)",
       "engine_b": "Ours: HybridTx-2026 S1-100M (A6000 0.2s)",
@@ -1991,61 +2006,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 83,
-      "mem_used": 19012,
+      "util": 85,
+      "mem_used": 14316,
       "mem_total": 49140,
-      "temp": 91,
-      "power": 252.1
+      "temp": 90,
+      "power": 222.8
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 91,
-      "mem_used": 14278,
+      "util": 81,
+      "mem_used": 14336,
       "mem_total": 49140,
       "temp": 89,
-      "power": 240.1
+      "power": 237.1
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 90,
-      "mem_used": 14278,
+      "util": 86,
+      "mem_used": 14336,
       "mem_total": 49140,
       "temp": 86,
-      "power": 263.5
+      "power": 262.2
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 87,
-      "mem_used": 14324,
+      "util": 80,
+      "mem_used": 13680,
       "mem_total": 49140,
       "temp": 93,
-      "power": 173.7
+      "power": 179.2
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 98,
-      "mem_used": 14365,
+      "util": 0,
+      "mem_used": 784,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 298.5
+      "temp": 64,
+      "power": 116.2
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 51,
-      "mem_used": 43604,
+      "util": 0,
+      "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 61,
-      "power": 167.8
+      "temp": 33,
+      "power": 21.1
     }
   ]
 }

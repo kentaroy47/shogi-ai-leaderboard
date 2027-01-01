@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 14:57:36 JST",
+  "updated_at": "2027-01-01 15:02:35 JST",
   "phase": "Stage 1: KomaRayNet-v2 (snake 4xBlackwell, 252M) + KomaRayMini 8.08MB (m064g 2xRTX 6000 Ada, 120M) | Teacher: 6.8M AobaNNUE Multi-PV (tiger+m192)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1630,6 +1630,22 @@
         "fg_top1": 0.44083,
         "fg_top3": 0.72308,
         "fg_val_acc": 0.81853
+      },
+      {
+        "type": "val",
+        "step": 6000,
+        "positions": 24576000,
+        "loss": 2.34262,
+        "loss_pol": 1.56527,
+        "loss_val": 0.47053,
+        "loss_wdl": 0.4747,
+        "loss_mat": 0.00235,
+        "top1": 0.49179,
+        "top3": 0.77832,
+        "val_mae": 0.07102,
+        "fg_top1": 0.44363,
+        "fg_top3": 0.72723,
+        "fg_val_acc": 0.82169
       }
     ]
   },
@@ -1661,11 +1677,11 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 51,
+      "util": 33,
       "mem_used": 19010,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 163.6
+      "temp": 87,
+      "power": 163.8
     },
     {
       "host": "tiger",
@@ -1674,28 +1690,28 @@
       "util": 27,
       "mem_used": 19010,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 186.8
+      "temp": 86,
+      "power": 164.5
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 59,
+      "util": 77,
       "mem_used": 19012,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 175.6
+      "temp": 83,
+      "power": 226.7
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 88,
+      "util": 91,
       "mem_used": 19020,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 175.7
+      "temp": 92,
+      "power": 170.4
     },
     {
       "host": "m064g",
@@ -1705,7 +1721,7 @@
       "mem_used": 20712,
       "mem_total": 49140,
       "temp": 84,
-      "power": 299.0
+      "power": 298.3
     },
     {
       "host": "m064g",
@@ -1715,7 +1731,7 @@
       "mem_used": 46103,
       "mem_total": 49140,
       "temp": 81,
-      "power": 298.7
+      "power": 299.2
     }
   ]
 }

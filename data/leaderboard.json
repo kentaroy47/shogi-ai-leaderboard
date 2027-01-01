@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 16:51:37 JST",
-  "phase": "Stage 2a Eval: KomaRayNet-v2 S2a hit R4774 (+24=1-35 vs AobaNNUE-2026, -64 Elo to goal) | Running KomaRayMini-8MB vs TsuyouraOu-11mini",
+  "updated_at": "2027-01-01 17:07:01 JST",
+  "phase": "Stage 2b: KomaRayNet-v2 S2a (R4774) Self-Play RL + HybridTx-2026 S2a (6.0M Multi-PV) in parallel on m064g",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
     "best_our_elo": 4774,
-    "total_games": 1759,
+    "total_games": 1819,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -152,6 +152,22 @@
       "notes": "WCSC31 Winner (HalfKP 256x2-32-32) — Scale Anchor"
     },
     {
+      "name": "Ours: KomaRayMini-8MB S2a (Ada 0.2s)",
+      "cat": "ours_komaray_mini",
+      "arch_key": "komaray_mini",
+      "elo": 4528,
+      "ci": 95,
+      "delta_suisho5": -98.5,
+      "control": "0.2s/move 1xRTX 6000 Ada (8.08 MB BF16)",
+      "nps": 47486,
+      "params": "4.04M (8.08 MB)",
+      "measured": true,
+      "notes": "8.08 MB BF16 / 4.04 MB INT8 (47.5k NPS, 100% Tsumeshogi): +20=2-38 (35.0%) vs TsuyouraOu-11mini (8.71 MB, R4635); 58/60 checkmates",
+      "fg_top1": 0.46484,
+      "fg_top3": 0.74741,
+      "fg_val_acc": 0.84567
+    },
+    {
       "name": "AobaZero15 (G) (Ref)",
       "cat": "ref_official",
       "elo": 4151,
@@ -262,17 +278,19 @@
       "ci": 68
     },
     {
-      "name": "Ours: KomaRayMini (≤8.5 MB BF16)",
+      "name": "Ours: KomaRayMini-8MB S2a (Ada 0.2s)",
       "cat": "ours_komaray_mini",
       "is_ref_lw": false,
       "size_mb": 8.08,
       "params": "4.04M",
-      "elo": null,
+      "elo": 4528,
       "status": "Designing (subagent)...",
-      "delta_suisho5": null,
-      "nps": null,
-      "notes": "4.040M params (8.08 MB BF16 / 4.04 MB INT8, 0.726 GFLOPs/pos, 4 Gated FlashAttn + 2 Physics blocks). Training Stage 1 (120M) now; Elo vs TsuyouraOu-11mini pending.",
-      "control": "Training on m064g (2x RTX 6000 Ada, 120M pos)"
+      "delta_suisho5": -98.5,
+      "nps": 47486,
+      "notes": "8.08 MB BF16 / 4.04 MB INT8 (47.5k NPS, 100% Tsumeshogi): +20=2-38 vs TsuyouraOu-11mini (8.71 MB, R4635); Stage 2b in progress",
+      "control": "0.2s/move 1xRTX 6000 Ada",
+      "ci": 95,
+      "measured": true
     },
     {
       "name": "Suisho5 (0.2s 1T, Full-Size Anchor)",
@@ -301,6 +319,20 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: KomaRayMini-8MB S2a (Ada 0.2s)",
+      "engine_b": "TsuyouraOu-11mini (8.7MB 0.2s 1T)",
+      "control": "go movetime 200 vs go movetime 200 (m064g RTX 6000 Ada GPU 0, idle CPU, dfpn=65k, max_plies=240)",
+      "games": 60,
+      "wins_a": 20,
+      "draws": 2,
+      "losses_a": 38,
+      "score_a": 0.35,
+      "elo_diff_a_minus_b": -107.5,
+      "elo_ci95": 95.1,
+      "avg_plies": 145.6,
+      "elapsed_s": 1348.8
+    },
     {
       "engine_a": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
       "engine_b": "AobaNNUE-2026 (0.2s 1T)",
@@ -2006,61 +2038,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 85,
-      "mem_used": 14316,
+      "util": 80,
+      "mem_used": 13854,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 222.8
+      "temp": 88,
+      "power": 206.9
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 81,
-      "mem_used": 14336,
+      "util": 86,
+      "mem_used": 14452,
       "mem_total": 49140,
       "temp": 89,
-      "power": 237.1
+      "power": 237.5
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 86,
-      "mem_used": 14336,
+      "util": 79,
+      "mem_used": 14452,
       "mem_total": 49140,
       "temp": 86,
-      "power": 262.2
+      "power": 255.3
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 80,
-      "mem_used": 13680,
+      "util": 94,
+      "mem_used": 14312,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 179.2
+      "temp": 92,
+      "power": 172.3
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 0,
-      "mem_used": 784,
+      "util": 99,
+      "mem_used": 1426,
       "mem_total": 49140,
-      "temp": 64,
-      "power": 116.2
+      "temp": 59,
+      "power": 221.0
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 0,
-      "mem_used": 42110,
+      "util": 89,
+      "mem_used": 43217,
       "mem_total": 49140,
-      "temp": 33,
-      "power": 21.1
+      "temp": 50,
+      "power": 286.9
     }
   ]
 }

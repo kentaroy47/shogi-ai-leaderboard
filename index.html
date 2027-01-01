@@ -376,8 +376,8 @@ function renderMatches() {
 
 function renderCurves() {
   const curves = DATA.training_curves || {};
-  const colors = { komaray_v3_moe_1b: '#e879f9', komaray_v2_1b: '#22d3ee', zero_base_v2: '#f472b6', komaray_mini: '#fb923c', hybrid_transformer: '#38bdf8', zero_base: '#a78bfa', se_resnet: '#34d399' };
-  const labels = { komaray_v3_moe_1b: 'KomaRayNet-v3 MoE (1.03B)', komaray_v2_1b: 'KomaRayNet-v2 Dense (1.03B)', zero_base_v2: 'KomaRayNet-v2 (Hao 115M)', komaray_mini: 'KomaRayMini (<=8.5MB)', hybrid_transformer: '2026 Hybrid-Transformer', zero_base: 'KomaRayNet-v1 (20M)', se_resnet: 'SE-ResNet-15x256' };
+  const colors = { komaray_v2_large_1b: '#facc15', komaray_v2_1b: '#22d3ee', komaray_v3_moe_1b: '#e879f9', zero_base_v2: '#f472b6', komaray_mini: '#fb923c', hybrid_transformer: '#38bdf8', zero_base: '#a78bfa', se_resnet: '#34d399' };
+  const labels = { komaray_v2_large_1b: 'KomaRayNet-v2 Large (35.9M, 1.03B)', komaray_v2_1b: 'KomaRayNet-v2 Dense (18.9M, 1.03B)', komaray_v3_moe_1b: 'KomaRayNet-v3 MoE (300M)', zero_base_v2: 'KomaRayNet-v2 (Hao 115M)', komaray_mini: 'KomaRayMini (<=8.5MB)', hybrid_transformer: '2026 Hybrid-Transformer', zero_base: 'KomaRayNet-v1 (20M)', se_resnet: 'SE-ResNet-15x256' };
   const keys = Object.keys(curves).filter(k => curves[k] && curves[k].length > 0);
   const svg = document.getElementById('curve-svg');
   document.getElementById('curve-legend').innerHTML = keys.map(k =>

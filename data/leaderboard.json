@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 22:01:37 JST",
+  "updated_at": "2027-01-01 22:19:49 JST",
   "phase": "KomaRayNet-v2 1.03B crosses 50.0% Floodgate Top-1 at 262M pos (25%); V3 MoE beating V2 at step 20k; pooled 118g TRT-FP8-Real = R4811; test_diagattention S2a showdown running",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1662,6 +1662,22 @@
         "fg_top1": 0.49878,
         "fg_top3": 0.78714,
         "fg_val_acc": 0.86879
+      },
+      {
+        "type": "val",
+        "step": 36000,
+        "positions": 294912000,
+        "loss": 2.13282,
+        "loss_pol": 1.34553,
+        "loss_val": 0.47968,
+        "loss_wdl": 0.4513,
+        "loss_mat": 0.00052,
+        "top1": 0.55356,
+        "top3": 0.83081,
+        "val_mae": 0.04328,
+        "fg_top1": 0.49908,
+        "fg_top3": 0.78726,
+        "fg_val_acc": 0.87035
       }
     ],
     "komaray_v2_1b": [
@@ -2064,20 +2080,57 @@
         "fg_top1": 0.50488,
         "fg_top3": 0.79147,
         "fg_val_acc": 0.87245
+      },
+      {
+        "type": "val",
+        "step": 52000,
+        "positions": 425984000,
+        "loss": 2.10935,
+        "loss_pol": 1.32391,
+        "loss_val": 0.47864,
+        "loss_wdl": 0.44941,
+        "loss_mat": 0.00042,
+        "top1": 0.5582,
+        "top3": 0.83493,
+        "val_mae": 0.04226,
+        "fg_top1": 0.50497,
+        "fg_top3": 0.79211,
+        "fg_val_acc": 0.87327
+      },
+      {
+        "type": "val",
+        "step": 54000,
+        "positions": 442368000,
+        "loss": 2.10717,
+        "loss_pol": 1.32185,
+        "loss_val": 0.47856,
+        "loss_wdl": 0.44945,
+        "loss_mat": 0.00041,
+        "top1": 0.55841,
+        "top3": 0.83548,
+        "val_mae": 0.04205,
+        "fg_top1": 0.50308,
+        "fg_top3": 0.79233,
+        "fg_val_acc": 0.87327
       }
     ]
   },
   "wandb_project_url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell",
   "wandb_runs": [
     {
-      "key": "komaray_v3_moe_1b",
-      "label": "KomaRayNet-v3 MoE (35.5M/18.9M, 4×RTX 5090, 1.03B LIVE)",
-      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/pisgnr3p"
+      "key": "komaray_v2_large_1b",
+      "label": "KomaRayNet-v2 Large (35.9M Dense, 4×RTX 5090, 1.03B LIVE)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/d8qxtxfq"
     },
     {
       "key": "komaray_v2_1b",
       "label": "KomaRayNet-v2 Dense (18.9M, 4×RTX 5090, 1.03B LIVE)",
       "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/2riq2mjn"
+    },
+    {
+      "key": "komaray_v3_moe_1b",
+      "label": "KomaRayNet-v3 MoE (35.5M/18.9M, 4×RTX 5090, stopped @300M)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/pisgnr3p"
     },
     {
       "key": "zero_base_v2_m064g",
@@ -2100,41 +2153,41 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 93,
-      "mem_used": 14472,
+      "util": 99,
+      "mem_used": 14306,
       "mem_total": 49140,
-      "temp": 90,
-      "power": 225.3
+      "temp": 91,
+      "power": 241.5
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
-      "mem_used": 14286,
+      "util": 95,
+      "mem_used": 14344,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 264.9
+      "temp": 88,
+      "power": 260.8
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14342,
+      "util": 93,
+      "mem_used": 14364,
       "mem_total": 49140,
       "temp": 86,
-      "power": 264.8
+      "power": 261.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
-      "mem_used": 14314,
+      "util": 98,
+      "mem_used": 14330,
       "mem_total": 49140,
-      "temp": 92,
-      "power": 178.9
+      "temp": 93,
+      "power": 179.6
     },
     {
       "host": "m064g",
@@ -2143,8 +2196,8 @@
       "util": 100,
       "mem_used": 14460,
       "mem_total": 49140,
-      "temp": 81,
-      "power": 298.9
+      "temp": 83,
+      "power": 298.5
     },
     {
       "host": "m064g",
@@ -2153,8 +2206,8 @@
       "util": 0,
       "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 31,
-      "power": 21.2
+      "temp": 32,
+      "power": 21.8
     }
   ]
 }

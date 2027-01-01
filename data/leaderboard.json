@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-01 13:53:52 JST",
+  "updated_at": "2027-01-01 13:56:09 JST",
   "phase": "Stage 1: KomaRayNet v2 (snake 4xBlackwell, 252M pos) | Teacher: AobaNNUE-2026 Multi-PV=4 (tiger 52T CPU) | Eval: tiger GPU 0-1",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
-    "best_our_elo": 4638,
-    "total_games": 1419,
+    "best_our_elo": 4660,
+    "total_games": 1459,
     "dataset_size": "252M MIT Hao-d9 pos"
   },
   "leaderboard": [
@@ -76,6 +76,22 @@
       "notes": "GPU DL benchmark reference"
     },
     {
+      "name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
+      "cat": "ours_hybrid",
+      "arch_key": "hybrid_transformer",
+      "elo": 4660,
+      "ci": 66,
+      "delta_suisho5": 34.0,
+      "control": "0.2s/move 1xA6000 (Blackwell=2x faster)",
+      "nps": 14000,
+      "params": "29.2M",
+      "measured": true,
+      "notes": "100M Stage 1 on A6000 (120 games): +18-22 vs Suisho5, +22-18 vs tanuki-dr4, +13-27 vs AobaNNUE-2026 (120/120 checkmates)",
+      "fg_top1": 0.48508,
+      "fg_top3": 0.76663,
+      "fg_val_acc": 0.8569
+    },
+    {
       "name": "YO9.00git/Shinden3 (Ref)",
       "cat": "ref_official",
       "elo": 4659,
@@ -95,22 +111,6 @@
       "nps": 794333,
       "measured": true,
       "notes": "Official list: R4635 (Bradley-Terry MLE from 240-game 0.2s triangle)"
-    },
-    {
-      "name": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
-      "cat": "ours_hybrid",
-      "arch_key": "hybrid_transformer",
-      "elo": 4638,
-      "ci": 79,
-      "delta_suisho5": 12.0,
-      "control": "0.2s/move 1xA6000 (Blackwell=2x faster)",
-      "nps": 14000,
-      "params": "29.2M",
-      "measured": true,
-      "notes": "100M Stage 1 on A6000: +18=0-22 vs Suisho5-0.2s, +22=0-18 vs tanuki-dr4-0.2s (80 games: 40-40, 80/80 checkmates)",
-      "fg_top1": 0.48508,
-      "fg_top3": 0.76663,
-      "fg_val_acc": 0.8569
     },
     {
       "name": "Suisho5 (0.2s / 100k Anchor)",
@@ -594,6 +594,20 @@
       "elo_ci95": 113.0,
       "avg_plies": 128.4,
       "elapsed_s": 482.4
+    },
+    {
+      "engine_a": "Ours: HybridTx-2026 S1-100M (P0-Fix, A6000 0.2s)",
+      "engine_b": "AobaNNUE-2026 (0.2s)",
+      "control": "go movetime 200 vs go movetime 200 (tiger A6000)",
+      "games": 40,
+      "wins_a": 13,
+      "draws": 0,
+      "losses_a": 27,
+      "score_a": 0.325,
+      "elo_diff_a_minus_b": -127.0,
+      "elo_ci95": 121.4,
+      "avg_plies": 128.2,
+      "elapsed_s": 446.6
     }
   ],
   "training_curves": {
@@ -1336,7 +1350,7 @@
       "mem_used": 29098,
       "mem_total": 97887,
       "temp": 85,
-      "power": 268.6
+      "power": 270.2
     },
     {
       "host": "snake",
@@ -1345,8 +1359,8 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 75,
-      "power": 271.0
+      "temp": 78,
+      "power": 268.5
     },
     {
       "host": "snake",
@@ -1355,38 +1369,38 @@
       "util": 100,
       "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 80,
-      "power": 273.7
+      "temp": 81,
+      "power": 270.6
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 800,
+      "mem_used": 5,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 174.6
+      "temp": 72,
+      "power": 47.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 532,
+      "mem_used": 5,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 172.7
+      "temp": 69,
+      "power": 42.4
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 0,
-      "mem_used": 19010,
+      "util": 1,
+      "mem_used": 19504,
       "mem_total": 49140,
-      "temp": 69,
-      "power": 113.2
+      "temp": 73,
+      "power": 117.9
     },
     {
       "host": "tiger",
@@ -1396,7 +1410,7 @@
       "mem_used": 19018,
       "mem_total": 49140,
       "temp": 88,
-      "power": 126.2
+      "power": 124.9
     }
   ]
 }

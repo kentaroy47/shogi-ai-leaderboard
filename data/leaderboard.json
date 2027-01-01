@@ -1,14 +1,14 @@
 {
-  "updated_at": "2027-01-01 19:09:27 JST",
-  "phase": "8x RTX 5090 1.03B Stage 1 LIVE: KomaRayNet-v2 (Vast-2) & KomaRayNet-v3 MoE (Vast-1) + m064g TRT-FP8 C++17 Showdown",
+  "updated_at": "2027-01-01 19:33:00 JST",
+  "phase": "8x RTX 5090 1.03B Stage 1 active (KomaRayNet-v2 Dense + KomaRayNet-v3 MoE + 136c Multi-PV); TRT-10 BF16 C++17 reaches R4791 on Ada",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
-    "best_our_elo": 4774,
-    "total_games": 1879,
-    "dataset_size": "252M MIT Hao-d9 pos"
+    "best_our_name": "Ours: KomaRayNet-v2 S2a (TRT-BF16 C++ Ada 0.2s)",
+    "best_our_elo": 4791,
+    "total_games": 1999,
+    "dataset_size": "1.03B unique pos (tanuki-2024-07 + Hao-d9 + Entering-King)"
   },
   "leaderboard": [
     {
@@ -55,20 +55,20 @@
       "notes": "+183 Elo vs Suisho5-100k, +108 vs tanuki-dr4-100k"
     },
     {
-      "name": "Ours: KomaRayNet-v2 S2a (Ada 0.2s)",
+      "name": "Ours: KomaRayNet-v2 S2a (TRT-BF16 C++ Ada 0.2s)",
       "cat": "ours_zerobase",
       "arch_key": "zero_base_v2",
-      "elo": 4774,
-      "ci": 92,
-      "delta_suisho5": 147.6,
-      "control": "0.2s/move 1xRTX 6000 Ada",
-      "nps": 23391,
-      "params": "18.9M",
+      "elo": 4791,
+      "ci": 91,
+      "delta_suisho5": 165.4,
+      "control": "0.2s/move 1xRTX 6000 Ada (TRT-10 BF16 C++17)",
+      "nps": 42292,
+      "params": "18.9M (40.5 MB TRT-BF16)",
       "fg_top1": 0.4855,
       "fg_top3": 0.7707,
       "fg_val_acc": 0.8625,
       "measured": true,
-      "notes": "Stage 1 (115M) + Stage 2a 5.12M AobaNNUE Multi-PV=4 distillation (dfpn=65k, B=16): +24=1-35 (40.8%, -64.4 Elo) vs AobaNNUE-2026 (59/60 checkmates)"
+      "notes": "Zero-Python C++17 TensorRT-10 BF16 engine (100% Top-1 parity, 42.3k NPS, 0.2s startup, dfpn=65k, B=24): +25=2-33 (43.3%, -46.6 Elo) vs AobaNNUE-2026 (58/60 checkmates)"
     },
     {
       "name": "tanuki-dr4 (100k nodes)",
@@ -318,6 +318,34 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: KomaRayNet-v2 S2a (TRT-BF16 C++ Ada 0.2s)",
+      "engine_b": "AobaNNUE-2026 (0.2s 1T)",
+      "control": "go movetime 200 vs go movetime 200 (m064g RTX 6000 Ada GPU 0, TRT-10 BF16 C++17 42.3k NPS, dfpn=65k, max_plies=240)",
+      "games": 60,
+      "wins_a": 25,
+      "draws": 2,
+      "losses_a": 33,
+      "score_a": 0.4333,
+      "elo_diff_a_minus_b": -46.6,
+      "elo_ci95": 90.8,
+      "avg_plies": 139.0,
+      "elapsed_s": 1276.1
+    },
+    {
+      "engine_a": "Ours: KomaRayNet-v2 S2a (TRT-FP8-Synth C++ Ada 0.2s)",
+      "engine_b": "AobaNNUE-2026 (0.2s 1T)",
+      "control": "go movetime 200 vs go movetime 200 (m064g RTX 6000 Ada GPU 0, TRT-10 FP8 synthetic calib 48k NPS, dfpn=65k, max_plies=240)",
+      "games": 60,
+      "wins_a": 21,
+      "draws": 3,
+      "losses_a": 36,
+      "score_a": 0.375,
+      "elo_diff_a_minus_b": -88.7,
+      "elo_ci95": 93.4,
+      "avg_plies": 141.4,
+      "elapsed_s": 1317.2
+    },
     {
       "engine_a": "Ours: KomaRayNet-v2 S2a+ (Ada 0.2s)",
       "engine_b": "AobaNNUE-2026 (0.2s 1T)",
@@ -2011,6 +2039,90 @@
         "fg_top3": 0.74741,
         "fg_val_acc": 0.84567
       }
+    ],
+    "komaray_v3_moe_1b": [
+      {
+        "type": "val",
+        "step": 2000,
+        "positions": 16384000,
+        "loss": 2.40524,
+        "loss_pol": 1.58952,
+        "loss_val": 0.49547,
+        "loss_wdl": 0.47824,
+        "loss_mat": 0.00515,
+        "top1": 0.49185,
+        "top3": 0.77405,
+        "val_mae": 0.06118,
+        "fg_top1": 0.44876,
+        "fg_top3": 0.73416,
+        "fg_val_acc": 0.78266
+      }
+    ],
+    "komaray_v2_1b": [
+      {
+        "type": "val",
+        "step": 2000,
+        "positions": 16384000,
+        "loss": 2.40703,
+        "loss_pol": 1.5832,
+        "loss_val": 0.50025,
+        "loss_wdl": 0.48438,
+        "loss_mat": 0.00535,
+        "top1": 0.49225,
+        "top3": 0.77469,
+        "val_mae": 0.06679,
+        "fg_top1": 0.4476,
+        "fg_top3": 0.73669,
+        "fg_val_acc": 0.79208
+      },
+      {
+        "type": "val",
+        "step": 4000,
+        "positions": 32768000,
+        "loss": 2.30535,
+        "loss_pol": 1.50298,
+        "loss_val": 0.48797,
+        "loss_wdl": 0.46707,
+        "loss_mat": 0.00235,
+        "top1": 0.51355,
+        "top3": 0.79294,
+        "val_mae": 0.05238,
+        "fg_top1": 0.4675,
+        "fg_top3": 0.75308,
+        "fg_val_acc": 0.83239
+      },
+      {
+        "type": "val",
+        "step": 6000,
+        "positions": 49152000,
+        "loss": 2.26038,
+        "loss_pol": 1.4631,
+        "loss_val": 0.48508,
+        "loss_wdl": 0.46266,
+        "loss_mat": 0.0017,
+        "top1": 0.51956,
+        "top3": 0.80295,
+        "val_mae": 0.04917,
+        "fg_top1": 0.4762,
+        "fg_top3": 0.76172,
+        "fg_val_acc": 0.84432
+      },
+      {
+        "type": "val",
+        "step": 8000,
+        "positions": 65536000,
+        "loss": 2.23681,
+        "loss_pol": 1.44073,
+        "loss_val": 0.48439,
+        "loss_wdl": 0.46212,
+        "loss_mat": 0.00125,
+        "top1": 0.5285,
+        "top3": 0.80725,
+        "val_mae": 0.04838,
+        "fg_top1": 0.48215,
+        "fg_top3": 0.76706,
+        "fg_val_acc": 0.8504
+      }
     ]
   },
   "wandb_project_url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell",
@@ -2061,51 +2173,51 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 92,
-      "mem_used": 13880,
+      "util": 96,
+      "mem_used": 14342,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 215.6
+      "temp": 90,
+      "power": 232.7
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
-      "mem_used": 14342,
+      "util": 98,
+      "mem_used": 14284,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 262.4
+      "temp": 89,
+      "power": 259.7
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 93,
-      "mem_used": 13900,
+      "util": 98,
+      "mem_used": 14306,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 248.4
+      "temp": 86,
+      "power": 268.0
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
-      "mem_used": 14314,
+      "util": 98,
+      "mem_used": 14350,
       "mem_total": 49140,
       "temp": 92,
-      "power": 182.7
+      "power": 178.9
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 36,
-      "mem_used": 678,
+      "util": 0,
+      "mem_used": 72,
       "mem_total": 49140,
-      "temp": 74,
-      "power": 190.7
+      "temp": 52,
+      "power": 31.8
     },
     {
       "host": "m064g",
@@ -2114,8 +2226,8 @@
       "util": 0,
       "mem_used": 42110,
       "mem_total": 49140,
-      "temp": 32,
-      "power": 21.1
+      "temp": 34,
+      "power": 21.8
     }
   ]
 }

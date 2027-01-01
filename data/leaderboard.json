@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 15:12:36 JST",
+  "updated_at": "2027-01-01 15:21:17 JST",
   "phase": "Stage 1: KomaRayNet-v2 (snake 4xBlackwell, 252M) + KomaRayMini 8.08MB (m064g 2xRTX 6000 Ada, 120M) | Teacher: 6.8M AobaNNUE Multi-PV (tiger+m192)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1694,6 +1694,54 @@
         "fg_top1": 0.4501,
         "fg_top3": 0.73499,
         "fg_val_acc": 0.83255
+      },
+      {
+        "type": "val",
+        "step": 10000,
+        "positions": 40960000,
+        "loss": 2.29259,
+        "loss_pol": 1.52065,
+        "loss_val": 0.46737,
+        "loss_wdl": 0.4707,
+        "loss_mat": 0.00182,
+        "top1": 0.50446,
+        "top3": 0.78931,
+        "val_mae": 0.06785,
+        "fg_top1": 0.45303,
+        "fg_top3": 0.73624,
+        "fg_val_acc": 0.83469
+      },
+      {
+        "type": "val",
+        "step": 11000,
+        "positions": 45056000,
+        "loss": 2.28155,
+        "loss_pol": 1.51222,
+        "loss_val": 0.46596,
+        "loss_wdl": 0.46755,
+        "loss_mat": 0.00171,
+        "top1": 0.50577,
+        "top3": 0.79126,
+        "val_mae": 0.06702,
+        "fg_top1": 0.45499,
+        "fg_top3": 0.73706,
+        "fg_val_acc": 0.8358
+      },
+      {
+        "type": "val",
+        "step": 12000,
+        "positions": 49152000,
+        "loss": 2.27508,
+        "loss_pol": 1.506,
+        "loss_val": 0.46585,
+        "loss_wdl": 0.46694,
+        "loss_mat": 0.00165,
+        "top1": 0.50723,
+        "top3": 0.79248,
+        "val_mae": 0.06676,
+        "fg_top1": 0.45627,
+        "fg_top3": 0.74048,
+        "fg_val_acc": 0.83897
       }
     ]
   },
@@ -1735,41 +1783,41 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 0,
-      "mem_used": 19010,
+      "util": 68,
+      "mem_used": 19012,
       "mem_total": 49140,
       "temp": 87,
-      "power": 166.8
+      "power": 199.4
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 16,
-      "mem_used": 19010,
+      "util": 0,
+      "mem_used": 5,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 181.9
+      "temp": 64,
+      "power": 40.0
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 77,
+      "util": 87,
       "mem_used": 19012,
       "mem_total": 49140,
-      "temp": 85,
-      "power": 237.9
+      "temp": 84,
+      "power": 219.2
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 53,
+      "util": 90,
       "mem_used": 19020,
       "mem_total": 49140,
-      "temp": 91,
-      "power": 169.5
+      "temp": 93,
+      "power": 182.6
     },
     {
       "host": "m064g",
@@ -1778,8 +1826,8 @@
       "util": 100,
       "mem_used": 20712,
       "mem_total": 49140,
-      "temp": 84,
-      "power": 299.2
+      "temp": 83,
+      "power": 298.4
     },
     {
       "host": "m064g",
@@ -1788,8 +1836,8 @@
       "util": 100,
       "mem_used": 46105,
       "mem_total": 49140,
-      "temp": 81,
-      "power": 299.2
+      "temp": 80,
+      "power": 299.0
     }
   ]
 }

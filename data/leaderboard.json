@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 13:07:32 JST",
+  "updated_at": "2027-01-01 13:11:06 JST",
   "phase": "HybridTx-100M DONE (FG Top-1 48.51%, Val 85.69%) | P0 MCTS/USI fixes deployed | AobaNNUE MultiPV=4 3M gen running (tiger 52T) | Launching KomaRayNet v2 252M (snake 4xBlackwell)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -1012,13 +1012,18 @@
   "wandb_project_url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell",
   "wandb_runs": [
     {
+      "key": "zero_base_v2",
+      "label": "KomaRayNet v2 (ZeroBase 18.9M, snake 4×Blackwell, 252M pos)",
+      "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/61ag58vg"
+    },
+    {
       "key": "hybrid_transformer",
-      "label": "2026 Hybrid-Transformer (snake 4×Blackwell)",
+      "label": "2026 Hybrid-Transformer (snake 4×Blackwell, 100M DONE)",
       "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/igw4gs3y"
     },
     {
       "key": "zero_base",
-      "label": "ZeroBaseShogiNet / KomaRayNet (tiger 4×A6000)",
+      "label": "KomaRayNet v1 (tiger 4×A6000, 20.5M saved)",
       "url": "https://forge.coreweave.com/wandb/arutema47/shogi-ai-blackwell/runs/43v2piyp"
     },
     {
@@ -1032,61 +1037,61 @@
       "host": "snake",
       "idx": 0,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 0,
-      "mem_used": 1125,
+      "util": 100,
+      "mem_used": 29168,
       "mem_total": 97887,
       "temp": 67,
-      "power": 89.6
+      "power": 269.5
     },
     {
       "host": "snake",
       "idx": 1,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 0,
-      "mem_used": 18,
+      "util": 100,
+      "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 59,
-      "power": 14.0
+      "temp": 60,
+      "power": 270.0
     },
     {
       "host": "snake",
       "idx": 2,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 0,
-      "mem_used": 18,
+      "util": 100,
+      "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 49,
-      "power": 13.1
+      "temp": 51,
+      "power": 274.4
     },
     {
       "host": "snake",
       "idx": 3,
       "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
-      "util": 0,
-      "mem_used": 18,
+      "util": 100,
+      "mem_used": 29098,
       "mem_total": 97887,
-      "temp": 54,
-      "power": 24.2
+      "temp": 56,
+      "power": 268.8
     },
     {
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 5,
+      "mem_used": 462,
       "mem_total": 49140,
-      "temp": 69,
-      "power": 44.9
+      "temp": 67,
+      "power": 120.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 0,
-      "mem_used": 5,
+      "mem_used": 462,
       "mem_total": 49140,
-      "temp": 63,
-      "power": 38.8
+      "temp": 70,
+      "power": 126.2
     },
     {
       "host": "tiger",
@@ -1096,7 +1101,7 @@
       "mem_used": 5,
       "mem_total": 49140,
       "temp": 52,
-      "power": 28.9
+      "power": 29.1
     },
     {
       "host": "tiger",
@@ -1105,8 +1110,8 @@
       "util": 0,
       "mem_used": 13,
       "mem_total": 49140,
-      "temp": 68,
-      "power": 38.3
+      "temp": 67,
+      "power": 37.9
     }
   ]
 }

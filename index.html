@@ -75,6 +75,21 @@
   .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
   .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .kifu-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .kifu-board-col { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .kifu-hand { width: 342px; min-height: 30px; background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 13px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .kifu-board { display: grid; grid-template-columns: repeat(9, 38px); grid-template-rows: repeat(9, 41px); background: #e6bf73; border: 2px solid #6b4e23; border-radius: 3px; }
+  .ksq { border: 1px solid rgba(90,66,32,.48); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #1a140c; user-select: none; }
+  .ksq.w { transform: rotate(180deg); }
+  .ksq.prom { color: #b91c1c; }
+  .ksq.last { background: rgba(250, 204, 21, 0.55); }
+  .kifu-ctrl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .kifu-ctrl button { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .kifu-ctrl button:hover { border-color: var(--accent); color: var(--accent); }
+  .kifu-list { max-height: 330px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 4px; background: #0d121d; padding: 8px; border-radius: 8px; border: 1px solid var(--border); }
+  .kmove { padding: 3px 6px; border-radius: 4px; font-size: 12px; cursor: pointer; color: #cbd5e1; }
+  .kmove:hover { background: rgba(56,189,248,.15); }
+  .kmove.cur { background: var(--accent); color: #06131f; font-weight: 800; }
   .footer-note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
 </style>
 </head>
@@ -164,6 +179,34 @@
         </thead>
         <tbody id="match-body"></tbody>
       </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2>
+      <span>♟️ 実戦棋譜リプレイ（Interactive Kifu Viewer）</span>
+      <select id="kifu-select" onchange="selectKifu(this.value)" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;max-width:460px;"></select>
+    </h2>
+    <div id="kifu-empty" style="color:var(--muted);font-size:13px;">Loading kifu samples...</div>
+    <div id="kifu-ui" class="kifu-wrap" style="display:none;">
+      <div class="kifu-board-col">
+        <div id="khand-w" class="kifu-hand"></div>
+        <div id="kboard" class="kifu-board"></div>
+        <div id="khand-b" class="kifu-hand"></div>
+      </div>
+      <div style="flex:1;min-width:280px;">
+        <div id="kifu-meta" style="font-size:13px;color:var(--muted);margin-bottom:8px;"></div>
+        <div class="kifu-ctrl">
+          <button onclick="kifuStep(0)">|&lt;</button>
+          <button onclick="kifuStep(KPLY-1)">&lt; 戻る</button>
+          <button id="kplay-btn" onclick="kifuTogglePlay()">▶ 自動再生</button>
+          <button onclick="kifuStep(KPLY+1)">進む &gt;</button>
+          <button onclick="kifuStep(9999)">&gt;|</button>
+          <span id="kply-txt" style="font-size:13px;font-weight:700;color:var(--accent);margin-left:6px;">0 / 0</span>
+        </div>
+        <input id="kslider" type="range" min="0" max="0" value="0" oninput="kifuStep(parseInt(this.value))" style="width:100%;margin-bottom:8px;" />
+        <div id="kifu-list" class="kifu-list"></div>
+      </div>
     </div>
   </div>
 
@@ -391,6 +434,131 @@ async function refresh() {
 
 refresh();
 setInterval(refresh, 30000);
+
+// === Interactive Kifu Replay Viewer ===
+const SFEN_KANJI = {
+  P:'歩', L:'香', N:'桂', S:'銀', G:'金', B:'角', R:'飛', K:'玉',
+  '+P':'と', '+L':'杏', '+N':'圭', '+S':'全', '+B':'馬', '+R':'龍'
+};
+const RANKS_S = 'abcdefghi';
+let KIFUS = [], KIDX = 0, KPLY = 0, KTIMER = null;
+
+function parseSfen(sfen) {
+  const parts = sfen.split(' ');
+  const rows = parts[0].split('/');
+  const board = [];
+  for (let r = 0; r < 9; r++) {
+    const row = [];
+    const s = rows[r] || '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch >= '1' && ch <= '9') {
+        for (let k = 0; k < parseInt(ch); k++) row.push(null);
+      } else if (ch === '+') {
+        const nxt = s[++i];
+        const isW = nxt === nxt.toLowerCase();
+        row.push({ kanji: SFEN_KANJI['+' + nxt.toUpperCase()] || '?', w: isW, prom: true });
+      } else {
+        const isW = ch === ch.toLowerCase();
+        row.push({ kanji: SFEN_KANJI[ch.toUpperCase()] || '?', w: isW, prom: false });
+      }
+    }
+    board.push(row);
+  }
+  const handStr = parts[2] || '-';
+  const hands = { b: [], w: [] };
+  if (handStr !== '-') {
+    let num = '';
+    for (const ch of handStr) {
+      if (ch >= '0' && ch <= '9') { num += ch; continue; }
+      const cnt = num ? parseInt(num) : 1; num = '';
+      const isW = ch === ch.toLowerCase();
+      const k = SFEN_KANJI[ch.toUpperCase()] || ch;
+      hands[isW ? 'w' : 'b'].push(cnt > 1 ? `${k}${cnt}` : k);
+    }
+  }
+  return { board, hands };
+}
+
+function renderKifuFrame() {
+  if (!KIFUS.length) return;
+  const g = KIFUS[KIDX];
+  const f = g.frames[KPLY] || g.frames[0];
+  const parsed = parseSfen(f.sfen);
+  const bEl = document.getElementById('kboard');
+  let html = '';
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      const pc = parsed.board[r][c];
+      const usiSq = `${9 - c}${RANKS_S[r]}`;
+      let cls = 'ksq';
+      if (pc && pc.w) cls += ' w';
+      if (pc && pc.prom) cls += ' prom';
+      if (f.last_to === usiSq) cls += ' last';
+      html += `<div class="${cls}">${pc ? pc.kanji : ''}</div>`;
+    }
+  }
+  bEl.innerHTML = html;
+  document.getElementById('khand-w').innerHTML = `<b style="color:var(--muted)">△${g.white}:</b> ${parsed.hands.w.join(' ') || 'なし'}`;
+  document.getElementById('khand-b').innerHTML = `<b style="color:var(--accent)">▲${g.black}:</b> ${parsed.hands.b.join(' ') || 'なし'}`;
+  document.getElementById('kply-txt').innerText = `${KPLY} / ${g.total_plies}手 (${f.ki2})`;
+  const sl = document.getElementById('kslider');
+  sl.max = g.total_plies; sl.value = KPLY;
+  document.querySelectorAll('.kmove').forEach(el => el.classList.toggle('cur', parseInt(el.dataset.ply) === KPLY));
+}
+
+function selectKifu(idx) {
+  if (KTIMER) { clearInterval(KTIMER); KTIMER = null; document.getElementById('kplay-btn').innerText = '▶ 自動再生'; }
+  KIDX = parseInt(idx) || 0;
+  KPLY = 0;
+  const g = KIFUS[KIDX];
+  if (!g) return;
+  document.getElementById('kifu-meta').innerHTML =
+    `<b>▲${g.black}</b> vs <b>△${g.white}</b> · 結果: <b style="color:var(--green)">${g.result}</b> (${g.reason}, ${g.total_plies}手) · ${g.control}`;
+  document.getElementById('kifu-list').innerHTML = g.frames.map(f =>
+    `<div class="kmove" data-ply="${f.ply}" onclick="kifuStep(${f.ply})">${f.ply === 0 ? '0. 開始' : `${f.ply}. ${f.ki2}`}</div>`
+  ).join('');
+  renderKifuFrame();
+}
+
+function kifuStep(p) {
+  if (!KIFUS.length) return;
+  const maxP = KIFUS[KIDX].total_plies;
+  KPLY = Math.max(0, Math.min(maxP, p));
+  renderKifuFrame();
+}
+
+function kifuTogglePlay() {
+  if (KTIMER) {
+    clearInterval(KTIMER); KTIMER = null;
+    document.getElementById('kplay-btn').innerText = '▶ 自動再生';
+  } else {
+    document.getElementById('kplay-btn').innerText = '⏸ 停止';
+    KTIMER = setInterval(() => {
+      if (!KIFUS.length || KPLY >= KIFUS[KIDX].total_plies) { kifuTogglePlay(); return; }
+      kifuStep(KPLY + 1);
+    }, 650);
+  }
+}
+
+async function loadKifus() {
+  try {
+    const r = await fetch('data/kifu_samples.json?t=' + Date.now());
+    if (!r.ok) return;
+    const d = await r.json();
+    KIFUS = d.games || [];
+    if (!KIFUS.length) return;
+    document.getElementById('kifu-empty').style.display = 'none';
+    document.getElementById('kifu-ui').style.display = 'flex';
+    const sel = document.getElementById('kifu-select');
+    const prev = sel.value;
+    sel.innerHTML = KIFUS.map((g, i) => `<option value="${i}">${g.title}</option>`).join('');
+    if (prev && KIFUS[prev]) sel.value = prev;
+    else selectKifu(0);
+  } catch (e) {}
+}
+loadKifus();
+setInterval(loadKifus, 60000);
 </script>
 </body>
 </html>

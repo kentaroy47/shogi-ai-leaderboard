@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shogi AI Live Elo Leaderboard — 8-GPU Blackwell/A6000 Research</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #121826; --card2: #182032; --border: #243047;
+    --text: #e6edf7; --muted: #8b9bb4; --accent: #38bdf8; --green: #34d399;
+    --amber: #fbbf24; --purple: #a78bfa; --pink: #f472b6; --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px 18px 48px; }
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px; }
+  .live-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px var(--green); display: inline-block; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .status-pill {
+    background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.35);
+    color: var(--accent); padding: 8px 14px; border-radius: 10px; font-size: 13px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  }
+  .status-pill b { color: #fff; font-size: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin: 4px 0 2px; color: #fff; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .b-nnue { background: rgba(251,191,36,.15); color: var(--amber); border: 1px solid rgba(251,191,36,.3); }
+  .b-ref  { background: rgba(139,155,180,.15); color: #cbd5e1; border: 1px solid rgba(139,155,180,.3); }
+  .b-ours-hyb { background: rgba(56,189,248,.18); color: var(--accent); border: 1px solid rgba(56,189,248,.45); }
+  .b-ours-zb  { background: rgba(167,139,250,.18); color: var(--purple); border: 1px solid rgba(167,139,250,.45); }
+  .b-ours-res { background: rgba(52,211,153,.18); color: var(--green); border: 1px solid rgba(52,211,153,.45); }
+  .b-goal { background: rgba(248,113,113,.2); color: var(--red); border: 1px solid rgba(248,113,113,.45); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  tr:hover { background: rgba(255,255,255,.025); }
+  tr.row-ours { background: rgba(56,189,248,.06); }
+  tr.row-goal { background: rgba(251,191,36,.06); }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .elo-big { font-size: 15px; font-weight: 800; color: #fff; }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fbtn {
+    background: var(--card2); color: var(--muted); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  }
+  .fbtn.active { background: var(--accent); color: #06131f; border-color: var(--accent); font-weight: 700; }
+  .gpu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .gpu-box { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 12px; }
+  .bar-track { width: 100%; height: 7px; background: #0b0f17; border-radius: 4px; overflow: hidden; margin-top: 5px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); transition: width .4s; }
+  svg { width: 100%; display: block; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .footer-note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1><span class="live-dot"></span> Shogi AI Live Elo Leaderboard</h1>
+      <div class="subtitle">
+        4× NVIDIA RTX PRO 6000 Blackwell (snake) + 4× RTX A6000 / 64T (tiger) · BalancedPositions2025 Paired Benchmark · Anchored to Official Shogi Engines Rating (Suisho5 = 4626)
+      </div>
+    </div>
+    <div class="status-pill">
+      <b id="phase-txt">Loading...</b>
+      <span id="updated-txt">Updating...</span>
+    </div>
+  </header>
+
+  <div class="grid-4" id="kpi-row"></div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2>
+      <span>🏆 Unified Elo Leaderboard (Reproduced + Official Reference Anchors)</span>
+      <div class="filters">
+        <button class="fbtn active" onclick="setFilter('all', this)">All</button>
+        <button class="fbtn" onclick="setFilter('reproduced', this)">Measured Locally</button>
+        <button class="fbtn" onclick="setFilter('ours', this)">Our GPU Models</button>
+        <button class="fbtn" onclick="setFilter('baseline', this)">Baselines</button>
+      </div>
+    </h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Engine / Model</th>
+            <th>Category</th>
+            <th>Est. Elo (Apery=3250)</th>
+            <th>ΔElo vs Suisho5</th>
+            <th>Control</th>
+            <th>FG Top-1 / Top-3</th>
+            <th>FG Val Acc</th>
+            <th>NPS (pos/s)</th>
+            <th>Params</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2><span>📈 Stage 1 & RL Training Curves (3-Architecture Showdown)</span><span class="kpi-sub">Floodgate & Val Top-1 / Loss</span></h2>
+      <div class="legend" id="curve-legend"></div>
+      <svg id="curve-svg" viewBox="0 0 600 250"></svg>
+    </div>
+    <div class="card">
+      <h2><span>📊 Elo Ladder Visual (Climbing Toward AobaNNUE-2026)</span><span class="kpi-sub">Anchored Scale</span></h2>
+      <svg id="elo-svg" viewBox="0 0 600 250"></svg>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h2><span>⚔️ Verified Head-to-Head Matches (BalancedPositions2025, Color-Swapped)</span><span class="kpi-sub" id="match-count"></span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Matchup (A vs B)</th>
+            <th>Time / Nodes</th>
+            <th>W - D - L</th>
+            <th>Score A</th>
+            <th>ΔElo (A − B) ± 95% CI</th>
+            <th>Avg Plies</th>
+            <th>Elapsed</th>
+          </tr>
+        </thead>
+        <tbody id="match-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span>🖥️ Live 8-GPU Cluster Telemetry (snake + tiger)</span><span class="kpi-sub" id="gpu-updated"></span></h2>
+    <div class="gpu-grid" id="gpu-grid"></div>
+  </div>
+
+  <div class="footer-note">
+    Auto-refreshes every 30 seconds · Data source: <code>data/leaderboard.json</code> · Open-source training from scratch on MIT datasets + 8-GPU MCTS Self-Play RL
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let FILTER = 'all';
+
+function setFilter(f, btn) {
+  FILTER = f;
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTable();
+}
+
+function catBadge(cat, isGoal) {
+  let html = '';
+  if (cat === 'ours_hybrid') html = '<span class="badge b-ours-hyb">Our 2026 Hybrid-Trans</span>';
+  else if (cat === 'ours_zerobase') html = '<span class="badge b-ours-zb">Our Zero-Base Arch</span>';
+  else if (cat === 'ours_resnet') html = '<span class="badge b-ours-res">Our SE-ResNet</span>';
+  else if (cat === 'baseline_nnue') html = '<span class="badge b-nnue">Baseline NNUE</span>';
+  else if (cat === 'baseline_weak') html = '<span class="badge b-ref">Weak Anchor</span>';
+  else html = '<span class="badge b-ref">Official Ref</span>';
+  if (isGoal) html += ' <span class="badge b-goal">GOAL #1</span>';
+  return html;
+}
+
+function renderKPIs() {
+  const k = DATA.summary || {};
+  const cards = [
+    { label: 'Target #1 Free Baseline', val: `${k.goal_name || 'AobaNNUE-2026'}`, sub: `Est. R${k.goal_elo || '4823'} (+${k.goal_delta_suisho5 || '197'} vs Suisho5)` },
+    { label: 'Best Our GPU Model', val: k.best_our_elo ? `R${k.best_our_elo}` : 'Training...', sub: k.best_our_name || 'Stage 1 launching' },
+    { label: 'Verified Benchmark Games', val: (k.total_games || 0).toLocaleString(), sub: 'Paired BalancedPositions2025' },
+    { label: 'Training Dataset', val: k.dataset_size || '252M pos', sub: 'MIT Hao-d9 + 8-GPU Self-Play RL' },
+  ];
+  document.getElementById('kpi-row').innerHTML = cards.map(c => `
+    <div class="card">
+      <div class="kpi-label">${c.label}</div>
+      <div class="kpi-val">${c.val}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>
+  `).join('');
+}
+
+function renderTable() {
+  if (!DATA) return;
+  let rows = [...(DATA.leaderboard || [])].sort((a, b) => (b.elo || 0) - (a.elo || 0));
+  if (FILTER === 'reproduced') rows = rows.filter(r => r.measured);
+  else if (FILTER === 'ours') rows = rows.filter(r => r.cat.startsWith('ours_'));
+  else if (FILTER === 'baseline') rows = rows.filter(r => !r.cat.startsWith('ours_'));
+
+  document.getElementById('lb-body').innerHTML = rows.map((r, i) => {
+    const cls = r.cat.startsWith('ours_') ? 'row-ours' : (r.is_goal ? 'row-goal' : '');
+    const delta = r.delta_suisho5 !== null && r.delta_suisho5 !== undefined
+      ? `<span class="${r.delta_suisho5 >= 0 ? 'pos' : 'neg'}">${r.delta_suisho5 >= 0 ? '+' : ''}${r.delta_suisho5.toFixed(1)}</span>`
+      : '—';
+    const fg = r.fg_top1 ? `${(r.fg_top1*100).toFixed(1)}% / ${(r.fg_top3*100).toFixed(1)}%` : '—';
+    const fgv = r.fg_val_acc ? `${(r.fg_val_acc*100).toFixed(1)}%` : '—';
+    const nps = r.nps ? Number(r.nps).toLocaleString() : '—';
+    return `<tr class="${cls}">
+      <td class="num">${i + 1}</td>
+      <td><b>${r.name}</b></td>
+      <td>${catBadge(r.cat, r.is_goal)}</td>
+      <td class="num elo-big">${r.elo ? Math.round(r.elo) : '—'}${r.ci ? ` <span style="color:var(--muted);font-size:11px">±${Math.round(r.ci)}</span>` : ''}</td>
+      <td class="num">${delta}</td>
+      <td>${r.control || '—'}</td>
+      <td class="num">${fg}</td>
+      <td class="num">${fgv}</td>
+      <td class="num">${nps}</td>
+      <td class="num">${r.params || '—'}</td>
+      <td style="color:var(--muted)">${r.notes || ''}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderMatches() {
+  const ms = DATA.matches || [];
+  document.getElementById('match-count').innerText = `${ms.length} matches`;
+  document.getElementById('match-body').innerHTML = [...ms].reverse().map(m => {
+    const d = m.elo_diff_a_minus_b;
+    return `<tr>
+      <td><b>${m.engine_a}</b> vs ${m.engine_b}</td>
+      <td style="color:var(--muted)">${m.control || ''}</td>
+      <td class="num">+${m.wins_a} =${m.draws} -${m.losses_a}</td>
+      <td class="num">${(m.score_a * 100).toFixed(1)}%</td>
+      <td class="num ${d >= 0 ? 'pos' : 'neg'}">${d >= 0 ? '+' : ''}${d.toFixed(1)} ± ${m.elo_ci95.toFixed(1)}</td>
+      <td class="num">${m.avg_plies}</td>
+      <td class="num">${m.elapsed_s}s</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCurves() {
+  const curves = DATA.training_curves || {};
+  const colors = { hybrid_transformer: '#38bdf8', zero_base: '#a78bfa', se_resnet: '#34d399' };
+  const labels = { hybrid_transformer: '2026 Hybrid-Transformer', zero_base: 'Zero-Base ShogiNet', se_resnet: 'SE-ResNet-15x256' };
+  const keys = Object.keys(curves).filter(k => curves[k] && curves[k].length > 0);
+  const svg = document.getElementById('curve-svg');
+  document.getElementById('curve-legend').innerHTML = keys.map(k =>
+    `<span><i class="sw" style="background:${colors[k]||'#fff'}"></i>${labels[k]||k}</span>`
+  ).join('');
+
+  if (!keys.length) {
+    svg.innerHTML = `<text x="300" y="130" fill="#8b9bb4" text-anchor="middle" font-size="14">Stage 1 training starting shortly on 4× RTX PRO 6000 Blackwell...</text>`;
+    return;
+  }
+
+  let maxPos = 1e6, maxAcc = 0.60, minAcc = 0.0;
+  for (const k of keys) {
+    for (const pt of curves[k]) {
+      if (pt.positions > maxPos) maxPos = pt.positions;
+      const a = pt.fg_top1 || pt.top1 || 0;
+      if (a > maxAcc) maxAcc = Math.min(1.0, a + 0.05);
+    }
+  }
+  const padL = 48, padR = 16, padT = 16, padB = 30, W = 600, H = 250;
+  const xS = p => padL + (p / maxPos) * (W - padL - padR);
+  const yS = v => H - padB - ((v - minAcc) / (maxAcc - minAcc)) * (H - padT - padB);
+
+  let html = '';
+  for (let g = 0; g <= 5; g++) {
+    const v = minAcc + (maxAcc - minAcc) * (g / 5);
+    const y = yS(v);
+    html += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#243047" stroke-dasharray="3"/>`;
+    html += `<text x="${padL-6}" y="${y+4}" fill="#8b9bb4" font-size="10" text-anchor="end">${(v*100).toFixed(0)}%</text>`;
+  }
+  for (const k of keys) {
+    const pts = curves[k].map(pt => `${xS(pt.positions).toFixed(1)},${yS(pt.fg_top1 || pt.top1 || 0).toFixed(1)}`).join(' ');
+    html += `<polyline fill="none" stroke="${colors[k]||'#fff'}" stroke-width="2.6" points="${pts}"/>`;
+    const last = curves[k][curves[k].length - 1];
+    html += `<circle cx="${xS(last.positions).toFixed(1)}" cy="${yS(last.fg_top1 || last.top1 || 0).toFixed(1)}" r="4" fill="${colors[k]||'#fff'}"/>`;
+  }
+  html += `<text x="${W/2}" y="${H-6}" fill="#8b9bb4" font-size="11" text-anchor="middle">Training Positions Seen (max ${(maxPos/1e6).toFixed(1)}M) · Metric: Top-1 Policy Accuracy</text>`;
+  svg.innerHTML = html;
+}
+
+function renderEloChart() {
+  const rows = (DATA.leaderboard || []).filter(r => r.elo && (r.measured || r.is_goal || r.name.includes('dlshogi') || r.name.includes('AobaZero'))).sort((a, b) => b.elo - a.elo).slice(0, 10);
+  const svg = document.getElementById('elo-svg');
+  if (!rows.length) return;
+  const maxE = Math.max(...rows.map(r => r.elo), 4900);
+  const padL = 175, padR = 54, barH = 18, gap = 6;
+  let html = '';
+  rows.forEach((r, idx) => {
+    const y = 10 + idx * (barH + gap);
+    const w = Math.max(4, ((r.elo - 500) / (maxE - 500)) * (600 - padL - padR));
+    let col = '#64748b';
+    if (r.is_goal) col = '#fbbf24';
+    else if (r.cat === 'ours_hybrid') col = '#38bdf8';
+    else if (r.cat === 'ours_zerobase') col = '#a78bfa';
+    else if (r.cat === 'ours_resnet') col = '#34d399';
+    else if (r.cat === 'baseline_nnue') col = '#f59e0b';
+    html += `<text x="${padL-8}" y="${y+13}" fill="#cbd5e1" font-size="11" text-anchor="end">${r.name.slice(0, 24)}</text>`;
+    html += `<rect x="${padL}" y="${y}" width="${w.toFixed(1)}" height="${barH}" rx="4" fill="${col}" opacity="0.9"/>`;
+    html += `<text x="${(padL + w + 6).toFixed(1)}" y="${y+13}" fill="#fff" font-size="11" font-weight="700">${Math.round(r.elo)}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function renderGPUs() {
+  const gpus = DATA.gpus || [];
+  document.getElementById('gpu-updated').innerText = `${gpus.length} GPUs monitored`;
+  document.getElementById('gpu-grid').innerHTML = gpus.map(g => `
+    <div class="gpu-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <b>${g.host} GPU ${g.idx}</b>
+        <span style="color:var(--accent)">${g.util}% · ${g.temp}°C · ${g.power}W</span>
+      </div>
+      <div style="color:var(--muted);font-size:11px">${g.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${g.util}%"></div></div>
+      <div style="color:var(--muted);font-size:11px;margin-top:4px">VRAM: ${g.mem_used} / ${g.mem_total} MiB</div>
+    </div>
+  `).join('');
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('data/leaderboard.json?t=' + Date.now());
+    DATA = await r.json();
+    document.getElementById('phase-txt').innerText = DATA.phase || 'Active';
+    document.getElementById('updated-txt').innerText = `Updated: ${DATA.updated_at || ''} (auto-refresh 30s)`;
+    renderKPIs();
+    renderTable();
+    renderMatches();
+    renderCurves();
+    renderEloChart();
+    renderGPUs();
+  } catch (e) {
+    document.getElementById('updated-txt').innerText = 'Refresh error: ' + e;
+  }
+}
+
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>

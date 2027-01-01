@@ -355,7 +355,7 @@ function renderLightweight() {
 function renderMatches() {
   const ms = DATA.matches || [];
   document.getElementById('match-count').innerText = `${ms.length} matches`;
-  document.getElementById('match-body').innerHTML = [...ms].reverse().map(m => {
+  document.getElementById('match-body').innerHTML = ms.map(m => {
     const d = Number(m.elo_diff_a_minus_b ?? m.elo_diff ?? 0);
     const ci = Number(m.elo_ci95 ?? m.ci95 ?? 0);
     const w = Number(m.wins_a ?? 0), dr = Number(m.draws ?? 0), l = Number(m.losses_a ?? 0);

@@ -90,6 +90,11 @@
   .kmove { padding: 3px 6px; border-radius: 4px; font-size: 12px; cursor: pointer; color: #cbd5e1; }
   .kmove:hover { background: rgba(56,189,248,.15); }
   .kmove.cur { background: var(--accent); color: #06131f; font-weight: 800; }
+  .fg-pill { display:inline-flex; align-items:center; gap:6px; background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font-size:12px; }
+  .btn-play { background:rgba(56,189,248,.16); color:var(--accent); border:1px solid rgba(56,189,248,.4); border-radius:6px; padding:3px 9px; font-size:12px; font-weight:700; cursor:pointer; }
+  .btn-play:hover { background:var(--accent); color:#06131f; }
+  .b-win { background:rgba(52,211,153,.18); color:var(--green); border:1px solid rgba(52,211,153,.4); }
+  .b-lose { background:rgba(248,113,113,.18); color:var(--red); border:1px solid rgba(248,113,113,.4); }
   .footer-note { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
 </style>
 </head>
@@ -207,10 +212,38 @@
     </div>
   </div>
 
-  <div class="card" style="margin-bottom:20px;">
+  <div class="card" style="margin-bottom:20px;" id="fg-card">
     <h2>
-      <span>♟️ 実戦棋譜リプレイ（Interactive Kifu Viewer）</span>
-      <select id="kifu-select" onchange="selectKifu(this.value)" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;max-width:460px;"></select>
+      <span>🌊 Shogi Floodgate Live Trajectory（<code style="font-size:13px;color:var(--accent)">KomaRay+9d78f24</code> · 5m + 10s Fischer）</span>
+      <a id="fg-player-link" href="https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/player/KomaRay+9d78f24.html" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px;text-decoration:none;font-weight:700;">Official Floodgate Page ↗</a>
+    </h2>
+    <div id="fg-summary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;"></div>
+    <div style="margin-bottom:12px;">
+      <svg id="fg-traj-svg" viewBox="0 0 900 130" style="max-height:135px;"></svg>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date (JST)</th>
+            <th>Deployed Model / HW</th>
+            <th>Matchup (▲Black vs △White)</th>
+            <th>Result</th>
+            <th>Plies</th>
+            <th>Clock Left (▲ / △)</th>
+            <th>Kifu</th>
+          </tr>
+        </thead>
+        <tbody id="fg-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;" id="kifu-card">
+    <h2>
+      <span>♟️ 実戦棋譜リプレイ（Floodgate 全対局 &amp; 10k検証対局 / Interactive Kifu Viewer）</span>
+      <select id="kifu-select" onchange="selectKifu(this.value)" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;max-width:520px;"></select>
     </h2>
     <div id="kifu-empty" style="color:var(--muted);font-size:13px;">Loading kifu samples...</div>
     <div id="kifu-ui" class="kifu-wrap" style="display:none;">
@@ -228,8 +261,10 @@
           <button onclick="kifuStep(KPLY+1)">進む &gt;</button>
           <button onclick="kifuStep(9999)">&gt;|</button>
           <span id="kply-txt" style="font-size:13px;font-weight:700;color:var(--accent);margin-left:6px;">0 / 0</span>
+          <span id="keval-txt" style="font-size:12px;font-weight:700;color:var(--amber);margin-left:8px;"></span>
         </div>
         <input id="kslider" type="range" min="0" max="0" value="0" oninput="kifuStep(parseInt(this.value))" style="width:100%;margin-bottom:8px;" />
+        <svg id="keval-svg" viewBox="0 0 560 72" style="max-height:76px;margin-bottom:8px;display:none;background:#0d121d;border:1px solid var(--border);border-radius:6px;"></svg>
         <div id="kifu-list" class="kifu-list"></div>
       </div>
     </div>
@@ -491,13 +526,83 @@ function renderWandb() {
   `).join('');
 }
 
+function renderFloodgate() {
+  const fg = DATA.floodgate || {};
+  const games = fg.games || [];
+  const chrono = fg.games_chronological || [...games].reverse();
+  const sumEl = document.getElementById('fg-summary');
+  const tbody = document.getElementById('fg-body');
+  const svg = document.getElementById('fg-traj-svg');
+  if (!tbody) return;
+  if (!games.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;">No Floodgate games recorded yet.</td></tr>';
+    return;
+  }
+  const cleanLosses = Math.max(0, (fg.losses || 0) - (fg.bug_losses || 0));
+  const cleanNote = fg.bug_losses ? ` (${fg.wins}W-${cleanLosses}L excl. fixed timeout bug)` : '';
+  sumEl.innerHTML = `
+    <div class="fg-pill"><span style="color:var(--muted)">Record</span> <b style="color:var(--green)">${fg.wins}W - ${fg.losses}L</b> <span style="color:var(--muted)">(${((fg.winrate||0)*100).toFixed(1)}%${cleanNote})</span></div>
+    <div class="fg-pill"><span style="color:var(--muted)">Current Live Setup</span> <b style="color:var(--text)">${fg.current_setup || ''}</b></div>
+  `;
+  // Render chronological trajectory SVG (game-by-game cumulative wins - losses + deployment markers)
+  const W = 900, H = 130, padL = 42, padR = 24, padT = 20, padB = 26;
+  const n = chrono.length;
+  const ys = chrono.map(g => (g.cum_wins || 0) - (g.cum_losses || 0));
+  const minY = Math.min(0, ...ys) - 1, maxY = Math.max(2, ...ys) + 1;
+  const xS = i => padL + (n <= 1 ? (W - padL - padR) / 2 : (i / (n - 1)) * (W - padL - padR));
+  const yS = v => H - padB - ((v - minY) / Math.max(1, maxY - minY)) * (H - padT - padB);
+  let shtml = `<line x1="${padL}" y1="${yS(0).toFixed(1)}" x2="${W-padR}" y2="${yS(0).toFixed(1)}" stroke="#334155" stroke-dasharray="3"/>`;
+  shtml += `<text x="${padL-6}" y="${(yS(0)+4).toFixed(1)}" fill="#8b9bb4" font-size="10" text-anchor="end">0</text>`;
+  shtml += `<text x="${padL-6}" y="${(yS(maxY-1)+4).toFixed(1)}" fill="#8b9bb4" font-size="10" text-anchor="end">+${maxY-1}</text>`;
+  const pts = chrono.map((g, i) => `${xS(i).toFixed(1)},${yS(ys[i]).toFixed(1)}`).join(' ');
+  if (n >= 2) shtml += `<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${pts}"/>`;
+  let prevModel = '';
+  chrono.forEach((g, i) => {
+    const cx = xS(i), cy = yS(ys[i]);
+    const isWin = g.result === '#WIN';
+    const col = isWin ? '#34d399' : '#f87171';
+    if (g.model !== prevModel) {
+      prevModel = g.model;
+      shtml += `<line x1="${cx.toFixed(1)}" y1="${padT-4}" x2="${cx.toFixed(1)}" y2="${H-padB}" stroke="#475569" stroke-dasharray="2,2"/>`;
+      shtml += `<text x="${Math.min(W-padR-4, cx+3).toFixed(1)}" y="${padT-7}" fill="#fbbf24" font-size="9.5" font-weight="700">${g.model.replace(' (18.9M)','').replace(' (35.9M)','')}</text>`;
+    }
+    shtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${col}" stroke="#0b0f17" stroke-width="1.5" style="cursor:pointer" onclick="openKifuById('${g.kifu_key}')"><title>#${g.game_num} ${isWin?'WIN':'LOSE'} vs ${g.opponent} (${g.plies}p)</title></circle>`;
+    shtml += `<text x="${cx.toFixed(1)}" y="${H-8}" fill="#8b9bb4" font-size="9.5" text-anchor="middle">#${g.game_num}</text>`;
+  });
+  svg.innerHTML = shtml;
+
+  tbody.innerHTML = games.map(g => {
+    const isWin = g.result === '#WIN';
+    const resBadge = isWin
+      ? `<span class="badge b-win">WIN</span>`
+      : `<span class="badge b-lose">LOSE</span>`;
+    const bName = g.black === 'KomaRay' ? `<b style="color:var(--accent)">▲KomaRay</b>` : `▲${g.black}`;
+    const wName = g.white === 'KomaRay' ? `<b style="color:var(--accent)">△KomaRay</b>` : `△${g.white}`;
+    const reason = (g.pre_reason || '').replace('#', '');
+    const noteHtml = g.note ? `<div style="font-size:11px;color:var(--amber);white-space:normal;max-width:260px;">${g.note}</div>` : '';
+    return `<tr>
+      <td class="num">#${g.game_num}</td>
+      <td style="color:var(--muted);font-size:12px;">${(g.timestamp || '').replace('2027-', '').replace(' JST', '')}</td>
+      <td><b>${g.model || ''}</b><div style="font-size:11px;color:var(--muted)">${g.hw || ''} · ${g.features || ''}</div></td>
+      <td>${bName} vs ${wName}${noteHtml}</td>
+      <td>${resBadge} <span style="font-size:11px;color:var(--muted)">${reason}</span></td>
+      <td class="num">${g.plies}</td>
+      <td class="num" style="font-size:12px;">${Number(g.btime_left_s||0).toFixed(0)}s / ${Number(g.wtime_left_s||0).toFixed(0)}s</td>
+      <td>
+        <button class="btn-play" onclick="openKifuById('${g.kifu_key}')">▶ 棋譜再生</button>
+        <a href="${g.wdoor_url}" target="_blank" rel="noopener" style="color:var(--muted);font-size:11px;margin-left:6px;text-decoration:none;">CSA↗</a>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
 async function refresh() {
   try {
     const r = await fetch('data/leaderboard.json?t=' + Date.now());
     DATA = await r.json();
     document.getElementById('phase-txt').innerText = DATA.phase || 'Active';
     document.getElementById('updated-txt').innerText = `Updated: ${DATA.updated_at || ''} (auto-refresh 30s)`;
-    for (const fn of [renderKPIs, renderWandb, renderTable, renderLightweight, renderMatches, renderCurves, renderEloChart, renderGPUs]) {
+    for (const fn of [renderKPIs, renderWandb, renderTable, renderFloodgate, renderLightweight, renderMatches, renderCurves, renderEloChart, renderGPUs]) {
       try { fn(); } catch (err) { console.error(fn.name, err); }
     }
   } catch (e) {
@@ -574,10 +679,54 @@ function renderKifuFrame() {
   bEl.innerHTML = html;
   document.getElementById('khand-w').innerHTML = `<b style="color:var(--muted)">△${g.white}:</b> ${parsed.hands.w.join(' ') || 'なし'}`;
   document.getElementById('khand-b').innerHTML = `<b style="color:var(--accent)">▲${g.black}:</b> ${parsed.hands.b.join(' ') || 'なし'}`;
-  document.getElementById('kply-txt').innerText = `${KPLY} / ${g.total_plies}手 (${f.ki2})`;
+  const tStr = (f.time_s !== null && f.time_s !== undefined && f.ply > 0) ? ` [${f.time_s}s]` : '';
+  document.getElementById('kply-txt').innerText = `${KPLY} / ${g.total_plies}手 (${f.ki2}${tStr})`;
+  const evEl = document.getElementById('keval-txt');
+  if (evEl) {
+    evEl.innerText = (f.eval_cp !== null && f.eval_cp !== undefined)
+      ? `先手視点評価値: ${f.eval_cp >= 0 ? '+' : ''}${f.eval_cp} cp`
+      : '';
+  }
   const sl = document.getElementById('kslider');
   sl.max = g.total_plies; sl.value = KPLY;
-  document.querySelectorAll('.kmove').forEach(el => el.classList.toggle('cur', parseInt(el.dataset.ply) === KPLY));
+  document.querySelectorAll('.kmove').forEach(el => {
+    const active = parseInt(el.dataset.ply) === KPLY;
+    el.classList.toggle('cur', active);
+    if (active && KTIMER) el.scrollIntoView({ block: 'nearest' });
+  });
+  renderKifuEvalChart(g);
+}
+
+function renderKifuEvalChart(g) {
+  const svg = document.getElementById('keval-svg');
+  if (!svg) return;
+  const evalPts = g.frames.filter(f => f.eval_cp !== null && f.eval_cp !== undefined);
+  if (evalPts.length < 3) { svg.style.display = 'none'; return; }
+  svg.style.display = 'block';
+  const W = 560, H = 72, padX = 12, padY = 8;
+  const maxP = Math.max(1, g.total_plies);
+  const clamp = v => Math.max(-3000, Math.min(3000, v));
+  const xS = p => padX + (p / maxP) * (W - 2 * padX);
+  const yS = v => H / 2 - (clamp(v) / 3000) * (H / 2 - padY);
+  const pts = evalPts.map(f => `${xS(f.ply).toFixed(1)},${yS(f.eval_cp).toFixed(1)}`).join(' ');
+  const curX = xS(KPLY).toFixed(1);
+  svg.innerHTML = `
+    <line x1="${padX}" y1="${H/2}" x2="${W-padX}" y2="${H/2}" stroke="#334155" stroke-dasharray="3"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-width="2" points="${pts}"/>
+    <line x1="${curX}" y1="2" x2="${curX}" y2="${H-2}" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="${padX+2}" y="12" fill="#8b9bb4" font-size="9">+3000 (▲有利)</text>
+    <text x="${padX+2}" y="${H-3}" fill="#8b9bb4" font-size="9">-3000 (△有利)</text>
+  `;
+}
+
+function openKifuById(kifuKey) {
+  const idx = KIFUS.findIndex(g => g.id === kifuKey);
+  if (idx === -1) return;
+  const sel = document.getElementById('kifu-select');
+  if (sel) sel.value = String(idx);
+  selectKifu(idx);
+  const card = document.getElementById('kifu-card');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function selectKifu(idx) {
@@ -586,8 +735,9 @@ function selectKifu(idx) {
   KPLY = 0;
   const g = KIFUS[KIDX];
   if (!g) return;
+  const wdoor = g.wdoor_url ? ` · <a href="${g.wdoor_url}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">公式CSA ↗</a>` : '';
   document.getElementById('kifu-meta').innerHTML =
-    `<b>▲${g.black}</b> vs <b>△${g.white}</b> · 結果: <b style="color:var(--green)">${g.result}</b> (${g.reason}, ${g.total_plies}手) · ${g.control}`;
+    `<b>▲${g.black}</b> vs <b>△${g.white}</b> · 結果: <b style="color:var(--green)">${g.result}</b> (${g.reason}, ${g.total_plies}手) · ${g.control}${wdoor}`;
   document.getElementById('kifu-list').innerHTML = g.frames.map(f =>
     `<div class="kmove" data-ply="${f.ply}" onclick="kifuStep(${f.ply})">${f.ply === 0 ? '0. 開始' : `${f.ply}. ${f.ki2}`}</div>`
   ).join('');
@@ -600,6 +750,12 @@ function kifuStep(p) {
   KPLY = Math.max(0, Math.min(maxP, p));
   renderKifuFrame();
 }
+
+document.addEventListener('keydown', e => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (e.key === 'ArrowRight') kifuStep(KPLY + 1);
+  else if (e.key === 'ArrowLeft') kifuStep(KPLY - 1);
+});
 
 function kifuTogglePlay() {
   if (KTIMER) {
@@ -619,16 +775,26 @@ async function loadKifus() {
     const r = await fetch('data/kifu_samples.json?t=' + Date.now());
     if (!r.ok) return;
     const d = await r.json();
-    KIFUS = d.games || [];
-    if (!KIFUS.length) return;
+    KIFUS = Array.isArray(d) ? d : (d.games || []);
+    if (!KIFUS.length) {
+      document.getElementById('kifu-empty').innerText = 'No kifu games available yet.';
+      return;
+    }
     document.getElementById('kifu-empty').style.display = 'none';
     document.getElementById('kifu-ui').style.display = 'flex';
     const sel = document.getElementById('kifu-select');
-    const prev = sel.value;
+    const prevId = KIFUS[KIDX] ? KIFUS[KIDX].id : '';
     sel.innerHTML = KIFUS.map((g, i) => `<option value="${i}">${g.title}</option>`).join('');
-    if (prev && KIFUS[prev]) sel.value = prev;
-    else selectKifu(0);
-  } catch (e) {}
+    const matchIdx = prevId ? KIFUS.findIndex(g => g.id === prevId) : -1;
+    if (matchIdx >= 0) {
+      sel.value = String(matchIdx);
+      KIDX = matchIdx;
+    } else {
+      selectKifu(0);
+    }
+  } catch (e) {
+    document.getElementById('kifu-empty').innerText = 'Kifu load error: ' + e;
+  }
 }
 loadKifus();
 setInterval(loadKifus, 60000);

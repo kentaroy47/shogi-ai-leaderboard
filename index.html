@@ -705,6 +705,10 @@ function renderKifuFrame() {
   const evEl = document.getElementById('keval-txt');
   const barWrap = document.getElementById('keval-bar-wrap');
   const pvEl = document.getElementById('kpv-txt');
+  const hasAnyEval = g.frames.some(x => x.eval_cp !== null && x.eval_cp !== undefined);
+  if ((curCp === null || curCp === undefined) && hasAnyEval && KPLY === 0) {
+    curCp = 0; cpSourcePly = 0;
+  }
   if (curCp !== null && curCp !== undefined) {
     const sign = curCp >= 0 ? '+' : '';
     const staleTag = cpSourcePly !== KPLY ? ` (${cpSourcePly}手目値)` : '';

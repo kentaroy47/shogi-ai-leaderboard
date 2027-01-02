@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-02 09:53:32 JST",
-  "phase": "Stage 2b RL Gen 2 surpasses dlshogi-dr2_exhi at equal nodes 10k vs 10k (+37=13-30, 54.4%, +30.5 ± 69.2 paired Elo); RL Gen 3 gains +57.0 ± 70.0 Elo over RL Gen 2 (10k, 80g); V2 Large (35.9M) completed 1.03B Stage 1 (val_loss 2.0470, FG val_acc 88.76%) and RL-Warm0 (FG top1 52.24%, top3 81.10%, val_acc 88.99%); KomaRay 9W-1L (90.0%) on live Floodgate",
+  "updated_at": "2027-01-02 10:42:48 JST",
+  "phase": "V2 Large (35.9M) S2b-RL-Warm0 surpasses dlshogi-dr2_exhi directly at equal nodes 10k vs 10k (+46=7-27, 61.9%, +84.1 ± 77.9 paired Elo -> R5202) and gains +61.4 Elo over V2 Base RL Gen 2; 100% from-scratch KomaBook-Zero v1 (14,000 DAG pos, ply 0-36) deployed with 2x RTX 6000 Ada (189.2k NPS) on Floodgate; V2 Large On-Policy RL Gen 1 running on 4x RTX 5090",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: KomaRayNet-v2 Base 1.03B S2b-RL-Gen3 (TRT-FP8 x dlshogi-2026 C++, 10k)",
     "best_our_elo": 5206,
-    "total_games": 3816,
+    "total_games": 3976,
     "dataset_size": "1.03B unique pos (tanuki-2024-07 + Hao-d9 + Entering-King)"
   },
   "leaderboard": [
@@ -315,6 +315,32 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Warm0 (10k)",
+      "engine_b": "dlshogi-dr2_exhi (10k)",
+      "control": "go nodes 10000 vs go nodes 10000 (Direct equal-node NN comparison, m064g 1x Ada 4-worker B=64 T=3)",
+      "games": 80,
+      "wins_a": 46,
+      "draws": 7,
+      "losses_a": 27,
+      "score_a": 0.6188,
+      "elo_diff": 84.1,
+      "ci95": 77.9,
+      "notes": "Statistically significant equal-node victory over dlshogi-dr2_exhi (+84.1 ± 77.9 paired Elo -> R5202; 71 checkmates, 2 nyugyoku, 4 sennichite, 3 max_plies, avg 146.8 plies) prior to on-policy RL"
+    },
+    {
+      "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Warm0 (10k)",
+      "engine_b": "Ours: V2 Base 18.9M 1.03B S2b-RL-Gen2 (10k)",
+      "control": "go nodes 10000 vs go nodes 10000 (4x RTX 5090 B=64 T=3, identical dlshogi-2026 C++ T=174/FPU=27-0)",
+      "games": 80,
+      "wins_a": 44,
+      "draws": 6,
+      "losses_a": 30,
+      "score_a": 0.5875,
+      "elo_diff": 61.4,
+      "ci95": 68.1,
+      "notes": "Scaling from 18.9M (8L d=384) to 35.9M (10L d=512) adds +61.4 ± 68.1 paired Elo via off-policy RL warm-start alone (74 checkmates, 3 sennichite, 3 max_plies; transitive R5210 matches direct R5202 within 8 Elo)"
+    },
     {
       "engine_a": "Ours: V2 Base 1.03B S2b-RL-Gen3 (10k)",
       "engine_b": "Ours: V2 Base 1.03B S2b-RL-Gen2 (10k)",
@@ -4174,21 +4200,21 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14286,
+      "util": 97,
+      "mem_used": 14284,
       "mem_total": 49140,
       "temp": 90,
-      "power": 244.1
+      "power": 237.7
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
       "util": 93,
-      "mem_used": 14532,
+      "mem_used": 13900,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 255.6
+      "temp": 87,
+      "power": 246.7
     },
     {
       "host": "tiger",
@@ -4198,37 +4224,37 @@
       "mem_used": 14306,
       "mem_total": 49140,
       "temp": 86,
-      "power": 268.5
+      "power": 267.8
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
-      "mem_used": 14314,
+      "util": 96,
+      "mem_used": 14352,
       "mem_total": 49140,
       "temp": 93,
-      "power": 181.6
+      "power": 184.8
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
       "util": 0,
-      "mem_used": 72,
+      "mem_used": 882,
       "mem_total": 49140,
-      "temp": 40,
-      "power": 27.1
+      "temp": 52,
+      "power": 31.5
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 94,
-      "mem_used": 814,
+      "util": 0,
+      "mem_used": 882,
       "mem_total": 49140,
-      "temp": 78,
-      "power": 290.8
+      "temp": 34,
+      "power": 22.3
     }
   ]
 }

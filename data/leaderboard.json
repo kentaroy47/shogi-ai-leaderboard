@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 19:57:45 JST",
+  "updated_at": "2027-01-02 20:27:01 JST",
   "phase": "V2 Large (35.9M) On-Policy RL Gen 2 (7,200 1,600-sim games, 50% 2027 Top-15 middlegames) beats RL Gen 1 by +52.5 ± 54.3 paired Elo (+53=9-38 @ 10k -> R5288, +170 Elo over dlshogi-dr2_exhi); KomaRay beats R4293 nandesukakore20261227-1T in 135 plies (20W-4L-1D) with KomaBook-Zero v4 Top-15 (21.6k keys, 100% freq>=4) and OOM-proof adaptive 2-GPU/1-GPU client; RL Gen 3 running on 4x RTX 5090.",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -337,12 +337,35 @@
     "time_control": "floodgate-300-10F (5m + 10s Fischer, 512 max moves)",
     "current_setup": "V2 Large (35.9M) On-Policy RL Gen 2 (R5288, +170 Elo vs dr2_exhi) · Adaptive 2×Ada / 1×Ada (<=R3700 & |eval|>=1800cp) · KomaBook-Zero v4 Top-15 (21.6k keys, 100% freq>=4) · Ponder",
     "wins": 21,
-    "losses": 4,
+    "losses": 5,
     "draws": 1,
     "bug_losses": 2,
-    "total_games": 26,
-    "winrate": 0.84,
+    "total_games": 27,
+    "winrate": 0.8077,
     "games": [
+      {
+        "game_num": 27,
+        "kifu_key": "fg_27",
+        "timestamp": "2027-01-02 20:24:45 JST",
+        "game_id": "wdoor+floodgate-300-10F+KomaRay+ai-slop-fast-20270101-n95+20270102200010",
+        "black": "KomaRay",
+        "white": "ai-slop-fast-20270101-n95",
+        "my_turn": "+",
+        "opponent": "ai-slop-fast-20270101-n95",
+        "result": "#LOSE",
+        "pre_reason": "#RESIGN",
+        "plies": 126,
+        "btime_left_s": 280.0,
+        "wtime_left_s": 196.0,
+        "model": "V2 Large (35.9M) On-Policy RL Gen 1",
+        "hw": "Adaptive 2×Ada / 1×Ada (OOM-proof UCT 8M / Cache 1M)",
+        "features": "KomaBook-Zero v4 Top-15 (21.6k keys, 100% freq>=4) + Ponder",
+        "wdoor_url": "https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/01/02/wdoor+floodgate-300-10F+KomaRay+ai-slop-fast-20270101-n95+20270102200010.csa",
+        "cum_wins": 21,
+        "cum_losses": 5,
+        "cum_winrate": 0.8077,
+        "note": ""
+      },
       {
         "game_num": 26,
         "kifu_key": "fg_26",
@@ -1539,6 +1562,29 @@
         "cum_wins": 21,
         "cum_losses": 4,
         "cum_winrate": 0.84,
+        "note": ""
+      },
+      {
+        "game_num": 27,
+        "kifu_key": "fg_27",
+        "timestamp": "2027-01-02 20:24:45 JST",
+        "game_id": "wdoor+floodgate-300-10F+KomaRay+ai-slop-fast-20270101-n95+20270102200010",
+        "black": "KomaRay",
+        "white": "ai-slop-fast-20270101-n95",
+        "my_turn": "+",
+        "opponent": "ai-slop-fast-20270101-n95",
+        "result": "#LOSE",
+        "pre_reason": "#RESIGN",
+        "plies": 126,
+        "btime_left_s": 280.0,
+        "wtime_left_s": 196.0,
+        "model": "V2 Large (35.9M) On-Policy RL Gen 1",
+        "hw": "Adaptive 2×Ada / 1×Ada (OOM-proof UCT 8M / Cache 1M)",
+        "features": "KomaBook-Zero v4 Top-15 (21.6k keys, 100% freq>=4) + Ponder",
+        "wdoor_url": "https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/01/02/wdoor+floodgate-300-10F+KomaRay+ai-slop-fast-20270101-n95+20270102200010.csa",
+        "cum_wins": 21,
+        "cum_losses": 5,
+        "cum_winrate": 0.8077,
         "note": ""
       }
     ]
@@ -5481,41 +5527,41 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 96,
-      "mem_used": 14302,
+      "util": 98,
+      "mem_used": 14324,
       "mem_total": 49140,
       "temp": 90,
-      "power": 233.9
+      "power": 234.1
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14306,
+      "util": 92,
+      "mem_used": 14174,
       "mem_total": 49140,
-      "temp": 89,
-      "power": 255.8
+      "temp": 88,
+      "power": 236.8
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 90,
-      "mem_used": 14134,
+      "util": 98,
+      "mem_used": 14286,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 256.5
+      "temp": 87,
+      "power": 267.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 99,
-      "mem_used": 14312,
+      "util": 98,
+      "mem_used": 14314,
       "mem_total": 49140,
-      "temp": 92,
-      "power": 174.6
+      "temp": 93,
+      "power": 179.4
     },
     {
       "host": "m064g",
@@ -5524,18 +5570,18 @@
       "util": 0,
       "mem_used": 75,
       "mem_total": 49140,
-      "temp": 57,
-      "power": 33.0
+      "temp": 49,
+      "power": 29.6
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 83,
+      "util": 87,
       "mem_used": 1178,
       "mem_total": 49140,
-      "temp": 79,
-      "power": 288.8
+      "temp": 82,
+      "power": 294.2
     }
   ]
 }

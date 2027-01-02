@@ -248,6 +248,16 @@
     <div id="kifu-empty" style="color:var(--muted);font-size:13px;">Loading kifu samples...</div>
     <div id="kifu-ui" class="kifu-wrap" style="display:none;">
       <div class="kifu-board-col">
+        <div id="keval-bar-wrap" style="width:342px;display:none;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
+            <span id="keval-b-pct" style="color:var(--accent);font-weight:700;">▲ 50%</span>
+            <span id="keval-bar-cp" style="color:var(--amber);font-weight:800;">0 cp</span>
+            <span id="keval-w-pct" style="color:var(--muted);font-weight:700;">△ 50%</span>
+          </div>
+          <div style="width:100%;height:9px;background:#334155;border-radius:5px;overflow:hidden;display:flex;">
+            <div id="keval-bar-fill" style="height:100%;width:50%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .2s;"></div>
+          </div>
+        </div>
         <div id="khand-w" class="kifu-hand"></div>
         <div id="kboard" class="kifu-board"></div>
         <div id="khand-b" class="kifu-hand"></div>
@@ -264,7 +274,8 @@
           <span id="keval-txt" style="font-size:12px;font-weight:700;color:var(--amber);margin-left:8px;"></span>
         </div>
         <input id="kslider" type="range" min="0" max="0" value="0" oninput="kifuStep(parseInt(this.value))" style="width:100%;margin-bottom:8px;" />
-        <svg id="keval-svg" viewBox="0 0 560 72" style="max-height:76px;margin-bottom:8px;display:none;background:#0d121d;border:1px solid var(--border);border-radius:6px;"></svg>
+        <svg id="keval-svg" viewBox="0 0 560 90" onclick="onEvalChartClick(event)" style="max-height:94px;margin-bottom:8px;display:none;background:#0d121d;border:1px solid var(--border);border-radius:6px;cursor:pointer;"></svg>
+        <div id="kpv-txt" style="font-size:11px;color:var(--muted);margin-bottom:6px;min-height:15px;"></div>
         <div id="kifu-list" class="kifu-list"></div>
       </div>
     </div>
@@ -681,12 +692,36 @@ function renderKifuFrame() {
   document.getElementById('khand-b').innerHTML = `<b style="color:var(--accent)">▲${g.black}:</b> ${parsed.hands.b.join(' ') || 'なし'}`;
   const tStr = (f.time_s !== null && f.time_s !== undefined && f.ply > 0) ? ` [${f.time_s}s]` : '';
   document.getElementById('kply-txt').innerText = `${KPLY} / ${g.total_plies}手 (${f.ki2}${tStr})`;
-  const evEl = document.getElementById('keval-txt');
-  if (evEl) {
-    evEl.innerText = (f.eval_cp !== null && f.eval_cp !== undefined)
-      ? `先手視点評価値: ${f.eval_cp >= 0 ? '+' : ''}${f.eval_cp} cp`
-      : '';
+  // Find latest known eval up to KPLY for smooth advantage bar display
+  let curCp = f.eval_cp;
+  let cpSourcePly = KPLY;
+  if (curCp === null || curCp === undefined) {
+    for (let j = KPLY - 1; j >= 0; j--) {
+      if (g.frames[j] && g.frames[j].eval_cp !== null && g.frames[j].eval_cp !== undefined) {
+        curCp = g.frames[j].eval_cp; cpSourcePly = j; break;
+      }
+    }
   }
+  const evEl = document.getElementById('keval-txt');
+  const barWrap = document.getElementById('keval-bar-wrap');
+  const pvEl = document.getElementById('kpv-txt');
+  if (curCp !== null && curCp !== undefined) {
+    const sign = curCp >= 0 ? '+' : '';
+    const staleTag = cpSourcePly !== KPLY ? ` (${cpSourcePly}手目値)` : '';
+    if (evEl) evEl.innerText = `先手視点評価値: ${sign}${curCp} cp${staleTag}`;
+    const winB = Math.round(100 / (1 + Math.exp(-curCp / 600)));
+    if (barWrap) {
+      barWrap.style.display = 'block';
+      document.getElementById('keval-b-pct').innerText = `▲先手 ${winB}%`;
+      document.getElementById('keval-w-pct').innerText = `△後手 ${100 - winB}%`;
+      document.getElementById('keval-bar-cp').innerText = `${sign}${curCp} cp`;
+      document.getElementById('keval-bar-fill').style.width = `${winB}%`;
+    }
+  } else {
+    if (evEl) evEl.innerText = '';
+    if (barWrap) barWrap.style.display = 'none';
+  }
+  if (pvEl) pvEl.innerText = f.pv ? `読み筋 (CSA): ${f.pv}` : '';
   const sl = document.getElementById('kslider');
   sl.max = g.total_plies; sl.value = KPLY;
   document.querySelectorAll('.kmove').forEach(el => {
@@ -697,25 +732,37 @@ function renderKifuFrame() {
   renderKifuEvalChart(g);
 }
 
+function onEvalChartClick(evt) {
+  if (!KIFUS.length) return;
+  const svg = document.getElementById('keval-svg');
+  const rect = svg.getBoundingClientRect();
+  const relX = (evt.clientX - rect.left) / Math.max(1, rect.width);
+  const frac = Math.max(0, Math.min(1, (relX * 560 - 16) / (560 - 32)));
+  kifuStep(Math.round(frac * KIFUS[KIDX].total_plies));
+}
+
 function renderKifuEvalChart(g) {
   const svg = document.getElementById('keval-svg');
   if (!svg) return;
   const evalPts = g.frames.filter(f => f.eval_cp !== null && f.eval_cp !== undefined);
   if (evalPts.length < 3) { svg.style.display = 'none'; return; }
   svg.style.display = 'block';
-  const W = 560, H = 72, padX = 12, padY = 8;
+  const W = 560, H = 90, padX = 16, padY = 10;
   const maxP = Math.max(1, g.total_plies);
   const clamp = v => Math.max(-3000, Math.min(3000, v));
   const xS = p => padX + (p / maxP) * (W - 2 * padX);
   const yS = v => H / 2 - (clamp(v) / 3000) * (H / 2 - padY);
   const pts = evalPts.map(f => `${xS(f.ply).toFixed(1)},${yS(f.eval_cp).toFixed(1)}`).join(' ');
+  const bPts = evalPts.filter(f => f.ply % 2 === 1).map(f => `<circle cx="${xS(f.ply).toFixed(1)}" cy="${yS(f.eval_cp).toFixed(1)}" r="2" fill="#38bdf8"/>`).join('');
+  const wPts = evalPts.filter(f => f.ply % 2 === 0).map(f => `<circle cx="${xS(f.ply).toFixed(1)}" cy="${yS(f.eval_cp).toFixed(1)}" r="2" fill="#fbbf24"/>`).join('');
   const curX = xS(KPLY).toFixed(1);
   svg.innerHTML = `
     <line x1="${padX}" y1="${H/2}" x2="${W-padX}" y2="${H/2}" stroke="#334155" stroke-dasharray="3"/>
-    <polyline fill="none" stroke="#fbbf24" stroke-width="2" points="${pts}"/>
-    <line x1="${curX}" y1="2" x2="${curX}" y2="${H-2}" stroke="#38bdf8" stroke-width="1.8"/>
-    <text x="${padX+2}" y="12" fill="#8b9bb4" font-size="9">+3000 (▲有利)</text>
-    <text x="${padX+2}" y="${H-3}" fill="#8b9bb4" font-size="9">-3000 (△有利)</text>
+    <polyline fill="none" stroke="#94a3b8" stroke-width="1.5" opacity="0.85" points="${pts}"/>
+    ${bPts}${wPts}
+    <line x1="${curX}" y1="2" x2="${curX}" y2="${H-2}" stroke="#f472b6" stroke-width="2"/>
+    <text x="${padX+2}" y="12" fill="#38bdf8" font-size="9">+3000 (▲先手有利 · クリックで手数移動)</text>
+    <text x="${padX+2}" y="${H-3}" fill="#fbbf24" font-size="9">-3000 (△後手有利 · 青=▲評価 / 黄=△評価)</text>
   `;
 }
 
@@ -738,9 +785,12 @@ function selectKifu(idx) {
   const wdoor = g.wdoor_url ? ` · <a href="${g.wdoor_url}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">公式CSA ↗</a>` : '';
   document.getElementById('kifu-meta').innerHTML =
     `<b>▲${g.black}</b> vs <b>△${g.white}</b> · 結果: <b style="color:var(--green)">${g.result}</b> (${g.reason}, ${g.total_plies}手) · ${g.control}${wdoor}`;
-  document.getElementById('kifu-list').innerHTML = g.frames.map(f =>
-    `<div class="kmove" data-ply="${f.ply}" onclick="kifuStep(${f.ply})">${f.ply === 0 ? '0. 開始' : `${f.ply}. ${f.ki2}`}</div>`
-  ).join('');
+  document.getElementById('kifu-list').innerHTML = g.frames.map(f => {
+    const evTag = (f.eval_cp !== null && f.eval_cp !== undefined)
+      ? ` <span style="font-size:10px;color:${f.eval_cp>=0?'#38bdf8':'#fbbf24'}">${f.eval_cp>=0?'+':''}${f.eval_cp}</span>`
+      : '';
+    return `<div class="kmove" data-ply="${f.ply}" onclick="kifuStep(${f.ply})">${f.ply === 0 ? '0. 開始' : `${f.ply}. ${f.ki2}${evTag}`}</div>`;
+  }).join('');
   renderKifuFrame();
 }
 

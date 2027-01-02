@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 12:36:20 JST",
+  "updated_at": "2027-01-02 12:40:43 JST",
   "phase": "V2 Large (35.9M) On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos) beats V2 Large RL-Warm0 at 10k equal nodes (+41=4-35, +26.1 Elo -> R5228, +110 Elo over dlshogi-dr2_exhi); KomaRay 12W-2L on Floodgate (3W-0L with 2x Ada 189.2k NPS + KomaBook-Zero v1); Optuna PUCT tuning running on 4x RTX 5090",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
@@ -4890,61 +4890,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 57,
+      "util": 93,
       "mem_used": 13940,
       "mem_total": 49140,
-      "temp": 88,
-      "power": 194.9
+      "temp": 91,
+      "power": 217.8
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 72,
+      "util": 89,
       "mem_used": 21462,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 239.5
+      "temp": 88,
+      "power": 244.8
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 88,
+      "util": 97,
       "mem_used": 14286,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 264.9
+      "temp": 87,
+      "power": 267.6
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 0,
+      "util": 72,
       "mem_used": 19018,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 137.3
+      "temp": 90,
+      "power": 163.9
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 100,
+      "util": 80,
       "mem_used": 884,
       "mem_total": 49140,
-      "temp": 86,
-      "power": 299.4
+      "temp": 84,
+      "power": 284.1
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 98,
+      "util": 91,
       "mem_used": 884,
       "mem_total": 49140,
-      "temp": 83,
-      "power": 299.3
+      "temp": 81,
+      "power": 284.4
     }
   ]
 }

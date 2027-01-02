@@ -1,13 +1,13 @@
 {
-  "updated_at": "2027-01-02 13:15:08 JST",
-  "phase": "V2 Large (35.9M) On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos) beats V2 Large RL-Warm0 at 10k equal nodes (+41=4-35, +26.1 Elo -> R5228, +110 Elo over dlshogi-dr2_exhi); KomaRay 12W-2L on Floodgate (3W-0L with 2x Ada 189.2k NPS + KomaBook-Zero v1); Optuna PUCT tuning running on 4x RTX 5090",
+  "updated_at": "2027-01-02 14:32:57 JST",
+  "phase": "V2 Large (35.9M) On-Policy RL Gen 1 beats V2 Base RL Gen 3 (+39.3 Elo @ 10k) and RL-Warm0 (+26.1 Elo -> R5228-R5245, +110 to +127 Elo over dlshogi-dr2_exhi); 32k-pos KomaBook-Zero v2 (409.6 KB, 1,077 orphan moves repaired) + 355.9k NPS 2x Ada B=128 T=4 + Carbon-hardened client deployed on Floodgate (KomaRay 14W-3L, 2 client/mate bugs resolved)",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
     "best_our_name": "Ours: KomaRayNet-v2 Large (35.9M) 1.03B S2b-RL-Gen1 (TRT-FP8 x dlshogi-2026 C++, 10k)",
-    "best_our_elo": 5228,
-    "total_games": 4056,
+    "best_our_elo": 5235,
+    "total_games": 4216,
     "dataset_size": "1.03B unique pos (tanuki-2024-07 + Hao-d9 + Entering-King)"
   },
   "leaderboard": [
@@ -15,17 +15,17 @@
       "name": "Ours: KomaRayNet-v2 Large (35.9M) 1.03B S2b-RL-Gen1 (TRT-FP8 x dlshogi-2026 C++, 10k)",
       "cat": "ours_zerobase",
       "arch_key": "komaray_v2_large_1b",
-      "elo": 5228,
-      "ci": 77,
-      "delta_suisho5": 602.0,
-      "control": "10k vs 10k equal nodes (4x RTX 5090 B=64 T=3; 2x Ada 189.2k NPS live on Floodgate)",
-      "nps": 189248,
-      "params": "35.93M (10L d=512, 47.8 MB TRT-FP8 B64)",
+      "elo": 5235,
+      "ci": 73,
+      "delta_suisho5": 609.0,
+      "control": "10k vs 10k equal nodes (4x RTX 5090 B=64 T=3; live 2x Ada B=128 T=4 = 355.9k NPS)",
+      "nps": 355870,
+      "params": "35.93M (10L d=512, 50.9 MB TRT-FP8 B128)",
       "fg_top1": 0.5217,
       "fg_top3": 0.8109,
       "fg_val_acc": 0.8826,
       "measured": true,
-      "notes": "100% from-scratch 35.93M Dense Transformer On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos, 454.7M leaves + Carbon 55/30/15 mix): beats V2 Large RL-Warm0 (+84.1 Elo over dr2_exhi) at 10k equal nodes (+41=4-35, 53.7%, +26.1 ± 77.4 paired Elo -> R5228, +110 Elo over dlshogi-dr2_exhi). Deployed live on Floodgate with 2x Ada (189.2k NPS) and KomaBook-Zero v1 (14k DAG pos)."
+      "notes": "100% from-scratch 35.93M Dense Transformer On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos, 454.7M leaves): beats V2 Base RL Gen 3 by +39.3 ± 72.5 paired Elo (+41=7-32 -> R5245) and V2 Large RL-Warm0 (+84.1 Elo over dr2_exhi) by +26.1 ± 77.4 Elo (+41=4-35 -> R5228; consensus R5235, +117 Elo over dlshogi-dr2_exhi). Deployed live on Floodgate at 355.9k NPS (2x Ada B=128 T=4) with KomaBook-Zero v2 (26.2k repaired entries, Ply 0-48)."
     },
     {
       "name": "Ours: KomaRayNet-v2 Base 1.03B S2b-RL-Gen3 (TRT-FP8 x dlshogi-2026 C++, 10k)",
@@ -335,14 +335,37 @@
     "player_id": "KomaRay+9d78f24",
     "player_url": "https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/player/KomaRay+9d78f24.html",
     "time_control": "floodgate-300-10F (5m + 10s Fischer, 512 max moves)",
-    "current_setup": "V2 Large (35.9M) On-Policy RL Gen 1 · 2×RTX 6000 Ada (189.2k NPS) · KomaBook-Zero v1 (14k DAG) · Ponder",
+    "current_setup": "V2 Large (35.9M) On-Policy RL Gen 1 · 2×RTX 6000 Ada (355.9k NPS, B=128 T=4, UCT 35M / Cache 4M) · KomaBook-Zero v2 (26.2k repaired) · Critical-Time 1.5x · Ponder",
     "wins": 14,
-    "losses": 2,
+    "losses": 3,
     "draws": 0,
-    "bug_losses": 1,
-    "total_games": 16,
-    "winrate": 0.875,
+    "bug_losses": 2,
+    "total_games": 17,
+    "winrate": 0.8235,
     "games": [
+      {
+        "game_num": 17,
+        "kifu_key": "fg_17",
+        "timestamp": "2027-01-02 13:45:42 JST",
+        "game_id": "wdoor+floodgate-300-10F+KomaRay+Act13Engine+20270102133002",
+        "black": "KomaRay",
+        "white": "Act13Engine",
+        "my_turn": "+",
+        "opponent": "Act13Engine",
+        "result": "#LOSE",
+        "pre_reason": "#TIME_UP",
+        "plies": 56,
+        "btime_left_s": 181.0,
+        "wtime_left_s": 290.0,
+        "model": "V2 Large (35.9M) On-Policy RL Gen 1",
+        "hw": "2×Ada (355.9k NPS, B=128)",
+        "features": "KomaBook-Zero v1 + Ponder",
+        "wdoor_url": "https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/01/02/wdoor+floodgate-300-10F+KomaRay+Act13Engine+20270102133002.csa",
+        "cum_wins": 14,
+        "cum_losses": 3,
+        "cum_winrate": 0.8235,
+        "note": "cshogi board.is_draw() fired on 2nd occurrence at 0cp with 181s left (fixed -> exact 4-fold pos_counts)"
+      },
       {
         "game_num": 16,
         "kifu_key": "fg_16",
@@ -1080,10 +1103,59 @@
         "cum_losses": 2,
         "cum_winrate": 0.875,
         "note": ""
+      },
+      {
+        "game_num": 17,
+        "kifu_key": "fg_17",
+        "timestamp": "2027-01-02 13:45:42 JST",
+        "game_id": "wdoor+floodgate-300-10F+KomaRay+Act13Engine+20270102133002",
+        "black": "KomaRay",
+        "white": "Act13Engine",
+        "my_turn": "+",
+        "opponent": "Act13Engine",
+        "result": "#LOSE",
+        "pre_reason": "#TIME_UP",
+        "plies": 56,
+        "btime_left_s": 181.0,
+        "wtime_left_s": 290.0,
+        "model": "V2 Large (35.9M) On-Policy RL Gen 1",
+        "hw": "2×Ada (355.9k NPS, B=128)",
+        "features": "KomaBook-Zero v1 + Ponder",
+        "wdoor_url": "https://wdoor.c.u-tokyo.ac.jp/shogi/x/2027/01/02/wdoor+floodgate-300-10F+KomaRay+Act13Engine+20270102133002.csa",
+        "cum_wins": 14,
+        "cum_losses": 3,
+        "cum_winrate": 0.8235,
+        "note": "cshogi board.is_draw() fired on 2nd occurrence at 0cp with 181s left (fixed -> exact 4-fold pos_counts)"
       }
     ]
   },
   "matches": [
+    {
+      "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Gen1 (10k)",
+      "engine_b": "Ours: V2 Base 18.9M 1.03B S2b-RL-Gen3 (10k)",
+      "control": "go nodes 10000 vs go nodes 10000 (4x RTX 5090 16-worker B=64 T=3, identical dlshogi-2026 C++ T=174/FPU=27-0)",
+      "games": 80,
+      "wins_a": 41,
+      "draws": 7,
+      "losses_a": 32,
+      "score_a": 0.5563,
+      "elo_diff": 39.3,
+      "ci95": 72.5,
+      "notes": "Direct scaling showdown: 35.93M V2 Large (1 on-policy RL gen) decisively outperforms 18.90M V2 Base (3 RL gens) by +39.3 ± 72.5 paired Elo (73 checkmates, 4 sennichite, 3 max_plies, avg 148.0 plies)"
+    },
+    {
+      "engine_a": "Ours: V2 Large 35.9M RL-Gen1 + Narrow Optuna PUCT (10k)",
+      "engine_b": "Ours: V2 Large 35.9M RL-Warm0 + Default PUCT (10k)",
+      "control": "go nodes 10000 vs go nodes 10000 (4x RTX 5090 16-worker ablation: ponkotsu C_init=117/C_base=45670/FPU=17 vs default 144/28288/27)",
+      "games": 80,
+      "wins_a": 31,
+      "draws": 9,
+      "losses_a": 40,
+      "score_a": 0.4438,
+      "elo_diff": -39.3,
+      "ci95": 64.3,
+      "notes": "Controlled 10k gate rejected shallow-4k Optuna narrow PUCT (-39.3 Elo at 10k vs +26.1 Elo with default PUCT); retained default 174/144/28288/27/0 for deep Floodgate search"
+    },
     {
       "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Gen1 (10k)",
       "engine_b": "Ours: V2 Large 35.9M 1.03B S2b-RL-Warm0 (10k)",
@@ -4982,61 +5054,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
-      "mem_used": 14326,
+      "util": 92,
+      "mem_used": 14472,
       "mem_total": 49140,
       "temp": 90,
-      "power": 237.0
+      "power": 228.9
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 0,
-      "mem_used": 5,
+      "util": 94,
+      "mem_used": 14296,
       "mem_total": 49140,
-      "temp": 64,
-      "power": 40.0
+      "temp": 89,
+      "power": 262.5
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 92,
-      "mem_used": 14134,
+      "util": 99,
+      "mem_used": 14284,
       "mem_total": 49140,
       "temp": 86,
-      "power": 254.8
+      "power": 267.8
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 87,
-      "mem_used": 19020,
+      "util": 99,
+      "mem_used": 14286,
       "mem_total": 49140,
-      "temp": 93,
-      "power": 186.8
+      "temp": 92,
+      "power": 179.5
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 13,
-      "mem_used": 844,
+      "util": 100,
+      "mem_used": 1276,
       "mem_total": 49140,
-      "temp": 55,
-      "power": 92.6
+      "temp": 85,
+      "power": 299.7
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
-      "util": 0,
-      "mem_used": 72,
+      "util": 100,
+      "mem_used": 1276,
       "mem_total": 49140,
-      "temp": 46,
-      "power": 26.0
+      "temp": 81,
+      "power": 299.3
     }
   ]
 }

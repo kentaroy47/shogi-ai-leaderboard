@@ -1,16 +1,32 @@
 {
-  "updated_at": "2027-01-02 10:43:47 JST",
-  "phase": "V2 Large (35.9M) S2b-RL-Warm0 surpasses dlshogi-dr2_exhi directly at equal nodes 10k vs 10k (+46=7-27, 61.9%, +84.1 ± 77.9 paired Elo -> R5202) and gains +61.4 Elo over V2 Base RL Gen 2; 100% from-scratch KomaBook-Zero v1 (14,000 DAG pos, ply 0-36) deployed with 2x RTX 6000 Ada (189.2k NPS) on Floodgate; V2 Large On-Policy RL Gen 1 running on 4x RTX 5090",
+  "updated_at": "2027-01-02 12:25:57 JST",
+  "phase": "V2 Large (35.9M) On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos) beats V2 Large RL-Warm0 at 10k equal nodes (+41=4-35, +26.1 Elo -> R5228, +110 Elo over dlshogi-dr2_exhi); KomaRay 12W-2L on Floodgate (3W-0L with 2x Ada 189.2k NPS + KomaBook-Zero v1); Optuna PUCT tuning running on 4x RTX 5090",
   "summary": {
     "goal_name": "AobaNNUE-2026 (0.2s)",
     "goal_elo": 4838,
     "goal_delta_suisho5": 212,
-    "best_our_name": "Ours: KomaRayNet-v2 Base 1.03B S2b-RL-Gen3 (TRT-FP8 x dlshogi-2026 C++, 10k)",
-    "best_our_elo": 5206,
-    "total_games": 3976,
+    "best_our_name": "Ours: KomaRayNet-v2 Large (35.9M) 1.03B S2b-RL-Gen1 (TRT-FP8 x dlshogi-2026 C++, 10k)",
+    "best_our_elo": 5228,
+    "total_games": 4056,
     "dataset_size": "1.03B unique pos (tanuki-2024-07 + Hao-d9 + Entering-King)"
   },
   "leaderboard": [
+    {
+      "name": "Ours: KomaRayNet-v2 Large (35.9M) 1.03B S2b-RL-Gen1 (TRT-FP8 x dlshogi-2026 C++, 10k)",
+      "cat": "ours_zerobase",
+      "arch_key": "komaray_v2_large_1b",
+      "elo": 5228,
+      "ci": 77,
+      "delta_suisho5": 602.0,
+      "control": "10k vs 10k equal nodes (4x RTX 5090 B=64 T=3; 2x Ada 189.2k NPS live on Floodgate)",
+      "nps": 189248,
+      "params": "35.93M (10L d=512, 47.8 MB TRT-FP8 B64)",
+      "fg_top1": 0.5217,
+      "fg_top3": 0.8109,
+      "fg_val_acc": 0.8826,
+      "measured": true,
+      "notes": "100% from-scratch 35.93M Dense Transformer On-Policy RL Gen 1 (7,002 1,600-sim games, 471.6k pos, 454.7M leaves + Carbon 55/30/15 mix): beats V2 Large RL-Warm0 (+84.1 Elo over dr2_exhi) at 10k equal nodes (+41=4-35, 53.7%, +26.1 ± 77.4 paired Elo -> R5228, +110 Elo over dlshogi-dr2_exhi). Deployed live on Floodgate with 2x Ada (189.2k NPS) and KomaBook-Zero v1 (14k DAG pos)."
+    },
     {
       "name": "Ours: KomaRayNet-v2 Base 1.03B S2b-RL-Gen3 (TRT-FP8 x dlshogi-2026 C++, 10k)",
       "cat": "ours_zerobase",
@@ -26,22 +42,6 @@
       "fg_val_acc": 0.8815,
       "measured": true,
       "notes": "Stage 2b RL Gen 3 (9,800 1,600-sim games from RL Gen 2; 2.26M cumulative RL pool): beats RL Gen 2 at 10k equal nodes (+40=13-27, 58.1%, +57.0 ± 70.0 paired Elo, 66 checkmates), extending pure-NN lead over dlshogi-dr2_exhi to ~+87.5 Elo"
-    },
-    {
-      "name": "Ours: KomaRayNet-v2 Large (35.9M) 1.03B S2b-RL-Warm0 (TRT-FP8 x dlshogi-2026 C++, 10k)",
-      "cat": "ours_zerobase",
-      "arch_key": "komaray_v2_large_1b",
-      "elo": 5202,
-      "ci": 78,
-      "delta_suisho5": 576.0,
-      "control": "10k vs 10k equal nodes (direct vs dlshogi-dr2_exhi R5118; 1x Ada 95.4k / 2x Ada 189.2k NPS)",
-      "nps": 189248,
-      "params": "35.93M (10L d=512, 47.8 MB TRT-FP8 B64)",
-      "fg_top1": 0.5224,
-      "fg_top3": 0.811,
-      "fg_val_acc": 0.8899,
-      "measured": true,
-      "notes": "100% from-scratch 35.93M Dense Transformer (1.03B Stage 1 val_loss=2.0470 + 2,400-step off-policy RL warm-start on 2.26M Gen1-3 pool): direct 80g 10k win over dlshogi-dr2_exhi (+46=7-27, 61.9%, +84.1 ± 77.9 paired Elo -> R5202, 71 checkmates, 2 nyugyoku) and +61.4 ± 68.1 Elo over V2 Base RL Gen 2 (+44=6-30, transitive R5210). Deployed live on Floodgate with 2x Ada (189.2k NPS) and KomaBook-Zero v1 (14k DAG pos); on-policy RL Gen 1 running on 4x RTX 5090."
     },
     {
       "name": "dlshogi-dr2_exhi (2026-12 C++ Ada 0.2s)",
@@ -331,6 +331,19 @@
     }
   ],
   "matches": [
+    {
+      "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Gen1 (10k)",
+      "engine_b": "Ours: V2 Large 35.9M 1.03B S2b-RL-Warm0 (10k)",
+      "control": "go nodes 10000 vs go nodes 10000 (4x RTX 5090 16-worker B=64 T=3, identical dlshogi-2026 C++ T=174/FPU=27-0)",
+      "games": 80,
+      "wins_a": 41,
+      "draws": 4,
+      "losses_a": 35,
+      "score_a": 0.5375,
+      "elo_diff": 26.1,
+      "ci95": 77.4,
+      "notes": "Fourth consecutive positive 1,600-sim RL generation (7,002 on-policy V2 Large games, 471.6k pos): extends pure-NN lead over dlshogi-dr2_exhi to ~+110 Elo (75 checkmates, 2 sennichite, 1 nyugyoku, avg 155.1 plies)"
+    },
     {
       "engine_a": "Ours: V2 Large 35.9M 1.03B S2b-RL-Warm0 (10k)",
       "engine_b": "dlshogi-dr2_exhi (10k)",
@@ -4216,61 +4229,61 @@
       "host": "tiger",
       "idx": 0,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14284,
+      "util": 95,
+      "mem_used": 14304,
       "mem_total": 49140,
       "temp": 90,
-      "power": 240.5
+      "power": 234.2
     },
     {
       "host": "tiger",
       "idx": 1,
       "name": "NVIDIA RTX A6000",
-      "util": 92,
-      "mem_used": 13900,
+      "util": 0,
+      "mem_used": 13452,
       "mem_total": 49140,
-      "temp": 87,
-      "power": 246.2
+      "temp": 78,
+      "power": 137.2
     },
     {
       "host": "tiger",
       "idx": 2,
       "name": "NVIDIA RTX A6000",
-      "util": 98,
-      "mem_used": 14306,
+      "util": 99,
+      "mem_used": 14286,
       "mem_total": 49140,
       "temp": 86,
-      "power": 268.6
+      "power": 267.8
     },
     {
       "host": "tiger",
       "idx": 3,
       "name": "NVIDIA RTX A6000",
-      "util": 97,
-      "mem_used": 14352,
+      "util": 90,
+      "mem_used": 20006,
       "mem_total": 49140,
       "temp": 93,
-      "power": 184.2
+      "power": 187.0
     },
     {
       "host": "m064g",
       "idx": 0,
       "name": "NVIDIA RTX 6000 Ada Generation",
       "util": 0,
-      "mem_used": 882,
+      "mem_used": 916,
       "mem_total": 49140,
-      "temp": 49,
-      "power": 30.2
+      "temp": 59,
+      "power": 72.8
     },
     {
       "host": "m064g",
       "idx": 1,
       "name": "NVIDIA RTX 6000 Ada Generation",
       "util": 0,
-      "mem_used": 882,
+      "mem_used": 72,
       "mem_total": 49140,
-      "temp": 34,
-      "power": 22.6
+      "temp": 50,
+      "power": 27.0
     }
   ]
 }
